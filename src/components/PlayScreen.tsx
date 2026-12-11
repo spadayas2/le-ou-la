@@ -405,12 +405,9 @@ export function PlayScreen({ title, cards, starRule, guide = false, muted, onTog
                 </>
               )}
               {stage === 'hold' && (
-                <>
-                  <p className="kicker">Say it</p>
-                  <p className={card.reveal.length > 20 ? 'reveal-text long' : 'reveal-text'} lang="fr" style={{ color: answerColor }}>
-                    {card.reveal}
-                  </p>
-                </>
+                <p className={card.reveal.length > 20 ? 'reveal-text long' : 'reveal-text'} lang="fr" style={{ color: answerColor }}>
+                  {card.reveal}
+                </p>
               )}
               {stage === 'reveal' && (
                 <>
