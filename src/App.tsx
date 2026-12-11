@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { levelById, nextLevelId, worldOf } from './data'
 import { todayString } from './logic'
-import { applyAttempts, dailyCards, defaultProgress, loadProgress, markLevel, saveProgress } from './progress'
+import { applyAttempts, defaultProgress, loadProgress, markLevel, saveProgress } from './progress'
 import { primeVoices, stopSpeaking } from './speech'
 import type { RoundResult, WordCard } from './types'
 import { DailyDoneScreen, ResultsScreen } from './components/ResultsScreen'
@@ -20,7 +20,6 @@ type Screen =
 export default function App() {
   const [progress, setProgress] = useState(loadProgress)
   const [screen, setScreen] = useState<Screen>({ name: 'map' })
-  const today = todayString()
 
   useEffect(() => {
     saveProgress(progress)
@@ -61,22 +60,20 @@ export default function App() {
     setScreen({ name: 'dailyDone', cards })
   }
 
+  const guide = Object.keys(progress.cleared).length === 0 && Object.keys(progress.words).length === 0
+
   let body
   if (screen.name === 'map') {
     body = (
       <MapScreen
         progress={progress}
-        today={today}
         onOpenLevel={(levelId) => setScreen({ name: 'intro', levelId })}
-        onDaily={() => {
-          if (progress.dailyDone === today) return
-          setScreen({ name: 'daily', cards: dailyCards(progress, today) })
-        }}
         onToggleMute={toggleMute}
         onReset={() => {
           stopSpeaking()
           setProgress(defaultProgress())
         }}
+        onEquip={(look) => setProgress((current) => ({ ...current, look }))}
       />
     )
   } else if (screen.name === 'intro') {
@@ -105,6 +102,7 @@ export default function App() {
         title={level.title}
         cards={level.cards}
         starRule={level.starRule}
+        guide={guide}
         muted={progress.muted}
         onToggleMute={toggleMute}
         onExit={goMap}
@@ -127,6 +125,7 @@ export default function App() {
         }}
         onReplay={() => setScreen({ name: 'play', levelId: level.id })}
         onMap={goMap}
+        look={progress.look}
       />
     ) : null
   } else if (screen.name === 'daily') {
@@ -136,6 +135,7 @@ export default function App() {
         title="Today"
         cards={screen.cards}
         starRule="oneMiss"
+        guide={guide}
         muted={progress.muted}
         onToggleMute={toggleMute}
         onExit={goMap}

@@ -10,6 +10,7 @@ type Props = {
   title: string
   cards: WordCard[]
   starRule: StarRule
+  guide?: boolean
   muted: boolean
   onToggleMute: () => void
   onExit: () => void
@@ -18,7 +19,15 @@ type Props = {
 
 type Stage = 'play' | 'hold' | 'reveal'
 
-export function PlayScreen({ title, cards, starRule, muted, onToggleMute, onExit, onComplete }: Props) {
+function GhostArrow() {
+  return (
+    <svg className="ghost-arrow-icon" viewBox="0 0 48 32" aria-hidden="true">
+      <path d="M40 16H10M18 8 8 16l10 8" />
+    </svg>
+  )
+}
+
+export function PlayScreen({ title, cards, starRule, guide = false, muted, onToggleMute, onExit, onComplete }: Props) {
   const [queue, setQueue] = useState(cards)
   const [stage, setStage] = useState<Stage>('play')
   const [pose, setPose] = useState({ x: 0, y: 0 })
@@ -31,6 +40,7 @@ export function PlayScreen({ title, cards, starRule, muted, onToggleMute, onExit
   const [micOn, setMicOn] = useState(false)
   const [listening, setListening] = useState(false)
   const [voiceNote, setVoiceNote] = useState<string | null>(null)
+  const [guideOn, setGuideOn] = useState(guide)
 
   const queueRef = useRef(queue)
   queueRef.current = queue
@@ -82,10 +92,6 @@ export function PlayScreen({ title, cards, starRule, muted, onToggleMute, onExit
       if (stageRef.current !== 'play') return
       if (event.key === 'ArrowLeft') commitRef.current('m')
       if (event.key === 'ArrowRight') commitRef.current('f')
-      if (event.key === 'ArrowUp') {
-        event.preventDefault()
-        commitRef.current('help')
-      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -156,6 +162,7 @@ export function PlayScreen({ title, cards, starRule, muted, onToggleMute, onExit
 
   function commit(nextChoice: Choice) {
     if (busy.current || stageRef.current !== 'play') return
+    setGuideOn(false)
     const card = queueRef.current[0]
     if (!card) return
     stopVoice()
@@ -307,6 +314,7 @@ export function PlayScreen({ title, cards, starRule, muted, onToggleMute, onExit
     } catch {
       // Some pointers cannot be captured. The gesture still follows the finger.
     }
+    setGuideOn(false)
     origin.current = { x: event.clientX, y: event.clientY }
     point.current = { x: 0, y: 0 }
     armed.current = false
@@ -342,15 +350,11 @@ export function PlayScreen({ title, cards, starRule, muted, onToggleMute, onExit
   const card = queue[0]
   if (!card) return null
 
-  const upDominant = -pose.y > 28 && -pose.y > Math.abs(pose.x) * 0.8
   let tint = 0
   let tintColor = 'transparent'
   if (stage === 'hold' || stage === 'reveal') {
     tint = stage === 'hold' ? 0.5 : 0.26
     tintColor = card.gender === 'm' ? 'var(--indigo)' : 'var(--peach)'
-  } else if (upDominant) {
-    tint = Math.min(0.62, -pose.y / 130)
-    tintColor = 'var(--honey)'
   } else if (pose.x > 0) {
     tint = Math.min(0.62, pose.x / 150)
     tintColor = 'var(--peach)'
@@ -359,9 +363,10 @@ export function PlayScreen({ title, cards, starRule, muted, onToggleMute, onExit
     tintColor = 'var(--indigo)'
   }
 
-  const leanLeft = stage === 'play' && !upDominant ? Math.min(1, Math.max(0, -pose.x / 108)) : 0
-  const leanRight = stage === 'play' && !upDominant ? Math.min(1, Math.max(0, pose.x / 108)) : 0
-  const leanUp = stage === 'play' && upDominant ? Math.min(1, -pose.y / 96) : 0
+  const leanLeft = stage === 'play' ? Math.min(1, Math.max(0, -pose.x / 108)) : 0
+  const leanRight = stage === 'play' ? Math.min(1, Math.max(0, pose.x / 108)) : 0
+  const showGuide = guideOn && stage === 'play' && solved.length === 0
+  const nounClass = card.noun.length > 9 ? 'noun long' : 'noun'
   const rotation = Math.max(-12, Math.min(12, pose.x / 22))
   const answerColor = card.gender === 'm' ? 'var(--indigo-ink)' : 'var(--peach-ink)'
 
@@ -391,12 +396,11 @@ export function PlayScreen({ title, cards, starRule, muted, onToggleMute, onExit
           >
             <span className="stamp left" style={{ opacity: leanLeft }} aria-hidden="true">le</span>
             <span className="stamp right" style={{ opacity: leanRight }} aria-hidden="true">la</span>
-            <span className="stamp up" style={{ opacity: leanUp }} aria-hidden="true">?</span>
             <div key={faceKey} className="face enter">
               {stage === 'play' && (
                 <>
                   {card.kicker && <p className="kicker">{card.kicker}</p>}
-                  <h2 className={card.noun.length > 9 ? 'noun long' : 'noun'} lang="fr">{card.noun}</h2>
+                  <h2 className={nounClass} lang="fr">{card.noun}</h2>
                   {card.prompt && <p className="prompt" lang="fr">{card.prompt}</p>}
                 </>
               )}
@@ -422,6 +426,20 @@ export function PlayScreen({ title, cards, starRule, muted, onToggleMute, onExit
               )}
             </div>
           </div>
+          {showGuide && (
+            <div className="echo-layer" aria-hidden="true">
+              <div className="echo left">
+                <span className="stamp left">le</span>
+                <span className="ghost-arrow left"><span className="ghost-arrow-blink"><GhostArrow /></span></span>
+                <p className={nounClass} lang="fr">{card.noun}</p>
+              </div>
+              <div className="echo right">
+                <span className="stamp right">la</span>
+                <span className="ghost-arrow right"><span className="ghost-arrow-blink"><GhostArrow /></span></span>
+                <p className={nounClass} lang="fr">{card.noun}</p>
+              </div>
+            </div>
+          )}
         </div>
       </div>
       <div className="say-row">
@@ -441,10 +459,6 @@ export function PlayScreen({ title, cards, starRule, muted, onToggleMute, onExit
         <span style={{ transform: `scale(${1 + leanLeft * 0.06})` }}>
           <b className="le">le</b>
           <small>masculine</small>
-        </span>
-        <span style={{ transform: `scale(${1 + leanUp * 0.06})` }}>
-          <b className="up">?</b>
-          <small>not sure</small>
         </span>
         <span style={{ transform: `scale(${1 + leanRight * 0.06})` }}>
           <b className="la">la</b>

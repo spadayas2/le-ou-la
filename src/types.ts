@@ -53,4 +53,5 @@ export type Progress = {
   days: string[]
   muted: boolean
   dailyDone: string | null
+  look: string
 }

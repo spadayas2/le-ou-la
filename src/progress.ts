@@ -12,6 +12,7 @@ export function defaultProgress(): Progress {
     days: [],
     muted: false,
     dailyDone: null,
+    look: 'cat',
   }
 }
 
@@ -36,8 +37,8 @@ export function isLevelUnlocked(levelId: string, progress: Progress, order: stri
   return Boolean(progress.cleared[order[index - 1]])
 }
 
-export function ownedCount(progress: Progress): number {
-  return Object.values(progress.words).filter((word) => word.strength === 3).length
+export function starTotal(progress: Progress): number {
+  return Object.values(progress.stars).reduce((sum, value) => sum + value, 0)
 }
 
 function bump(prev: WordMemory, today: string): WordMemory {

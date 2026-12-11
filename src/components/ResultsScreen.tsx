@@ -12,6 +12,7 @@ type ResultsProps = {
   onNext: () => void
   onReplay: () => void
   onMap: () => void
+  look: string
 }
 
 function groupsFor(missed: WordCard[]) {
@@ -25,7 +26,7 @@ function groupsFor(missed: WordCard[]) {
   return [...groups.entries()].slice(0, 3)
 }
 
-export function ResultsScreen({ levelTitle, result, nextTitle, muted, onToggleMute, onNext, onReplay, onMap }: ResultsProps) {
+export function ResultsScreen({ levelTitle, result, nextTitle, muted, onToggleMute, onNext, onReplay, onMap, look }: ResultsProps) {
   const lead = result.stars === 3
     ? 'That was a clean pass.'
     : result.stars === 2
@@ -38,7 +39,7 @@ export function ResultsScreen({ levelTitle, result, nextTitle, muted, onToggleMu
     <div className="screen">
       <TopBar title={levelTitle} muted={muted} onToggleMute={onToggleMute} onBack={onMap} />
       <div className="results">
-        <Mascot className="hop" />
+        <Mascot className="hop" look={look} />
         <StarRow value={result.stars} big />
         <h1 className="display">{heading}</h1>
         <p className="lead">{lead}</p>

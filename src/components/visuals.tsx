@@ -1,27 +1,61 @@
 import { useId } from 'react'
+import { Animal, isWear } from './looks'
 
 type Props = {
   className?: string
+  look?: string
 }
 
-export function Mascot({ className = '' }: Props) {
+export function Mascot({ className = '', look = 'cat' }: Props) {
+  if (look !== 'cat' && !isWear(look)) return <Animal id={look} className={`mascot ${className}`} />
   return (
-    <svg className={`mascot ${className}`} viewBox="0 0 160 150" aria-hidden="true">
-      <ellipse className="ground" cx="80" cy="138" rx="40" ry="8" />
-      <path className="cape" d="M38 92c-18 10-24 32-16 42 22-8 32-8 42-4-10-14-16-24-26-38Z" />
-      <ellipse className="ear" cx="46" cy="52" rx="18" ry="22" transform="rotate(-16 46 52)" />
-      <ellipse className="ear" cx="114" cy="52" rx="18" ry="22" transform="rotate(16 114 52)" />
-      <ellipse className="inner" cx="46" cy="56" rx="9" ry="12" transform="rotate(-16 46 56)" />
-      <ellipse className="inner" cx="114" cy="56" rx="9" ry="12" transform="rotate(16 114 56)" />
-      <circle className="body" cx="80" cy="80" r="46" />
-      <ellipse className="belly" cx="80" cy="98" rx="24" ry="16" />
-      <circle className="eye" cx="62" cy="74" r="9" />
-      <circle className="eye" cx="98" cy="74" r="9" />
-      <circle className="shine" cx="65" cy="70" r="3.2" />
-      <circle className="shine" cx="101" cy="70" r="3.2" />
-      <path className="smile" d="M64 92c7 12 25 12 32 0" />
-      <ellipse className="blush" cx="46" cy="90" rx="8" ry="5" />
-      <ellipse className="blush" cx="114" cy="90" rx="8" ry="5" />
+    <svg className={`mascot cat ${className}`} viewBox="0 0 160 150" aria-hidden="true">
+      <path className="ear" d="M34 80C22 52 26 24 46 12c16 8 26 28 22 52-8 8-22 14-34 16z" />
+      <path className="ear" d="M126 80c12-28 8-56-12-68-16 8-26 28-22 52 8 8 22 14 34 16z" />
+      <path className="inner" d="M40 70c-6-18-2-36 12-44 10 8 14 22 10 38-8 4-16 6-22 6z" />
+      <path className="inner" d="M120 70c6-18 2-36-12-44-10 8-14 22-10 38 8 4 16 6 22 6z" />
+      <circle className="head" cx="80" cy="98" r="44" />
+      <path className="blaze" d="M80 92c6 8 16 16 22 24 6 10 4 22-22 24-26-2-28-14-22-24 6-8 16-16 22-24z" />
+      <circle className="eye" cx="56" cy="96" r="6" />
+      <circle className="eye" cx="104" cy="96" r="6" />
+      <ellipse className="nose" cx="80" cy="118" rx="8" ry="5.5" />
+      <path className="smile" d="M72 126c3 5 13 5 16 0" />
+      <path className="whisker" d="M50 112 22 106" />
+      <path className="whisker" d="M48 120 18 122" />
+      <path className="whisker" d="M50 128 24 136" />
+      <path className="whisker" d="M110 112c10-2 22-4 30-1" />
+      <path className="whisker" d="M112 120c10 1 24 2 32 5" />
+      <path className="whisker" d="M110 128c8 4 18 8 26 12" />
+      {look === 'bow' && (
+        <>
+          <path fill="#e23b6c" d="M80 34C70 16 46 14 42 28c10 8 24 10 38 6z" />
+          <path fill="#e23b6c" d="M80 34c10-18 34-20 38-6-10 8-24 10-38 6z" />
+          <circle fill="#c21e52" cx="80" cy="36" r="6" />
+        </>
+      )}
+      {look === 'glasses' && (
+        <>
+          <circle fill="none" stroke="#3d2c24" strokeWidth="3.2" cx="56" cy="96" r="14" />
+          <circle fill="none" stroke="#3d2c24" strokeWidth="3.2" cx="104" cy="96" r="14" />
+          <path fill="none" stroke="#3d2c24" strokeWidth="3.2" strokeLinecap="round" d="M70 96h20" />
+        </>
+      )}
+      {look === 'flower' && (
+        <>
+          <circle fill="#f5b400" cx="30" cy="28" r="7" />
+          <circle fill="#f5b400" cx="44" cy="20" r="7" />
+          <circle fill="#f5b400" cx="40" cy="36" r="7" />
+          <circle fill="#f5b400" cx="24" cy="36" r="7" />
+          <circle fill="#f5b400" cx="18" cy="24" r="7" />
+          <circle fill="#e23b6c" cx="32" cy="28" r="5.5" />
+        </>
+      )}
+      {look === 'scarf' && (
+        <>
+          <path fill="#128a96" d="M46 124c8 12 60 12 68 0 4 16-10 24-34 24S42 140 46 124z" />
+          <path fill="#0e6e78" d="M72 140c3 12 8 16 12 12 2-8-1-14-4-18z" />
+        </>
+      )}
     </svg>
   )
 }
@@ -53,6 +87,14 @@ export function StarRow({ value, big = false }: { value: number; big?: boolean }
         </span>
       ))}
     </span>
+  )
+}
+
+export function StarMark() {
+  return (
+    <svg className="hero-star" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={starPath} />
+    </svg>
   )
 }
 

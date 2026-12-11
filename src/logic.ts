@@ -1,12 +1,10 @@
 import type { Choice, StarRule } from './types'
 
 const COMMIT_X = 108
-const COMMIT_Y = 96
 
 export function decideSwipe(x: number, y: number): Choice | null {
   const ax = Math.abs(x)
   const ay = Math.abs(y)
-  if (y < -COMMIT_Y && ay > ax * 0.82) return 'help'
   if (x > COMMIT_X && ax > ay * 0.75) return 'f'
   if (x < -COMMIT_X && ax > ay * 0.75) return 'm'
   return null

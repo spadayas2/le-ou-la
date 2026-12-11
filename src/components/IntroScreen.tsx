@@ -15,7 +15,7 @@ type Props = {
 export function IntroScreen({ level, eyebrow, muted, onToggleMute, onBack, onStart }: Props) {
   const starLine = level.starRule === 'perfect'
     ? 'Three stars means every first swipe is right.'
-    : 'Three stars means you miss or skip at most once.'
+    : 'Three stars means you miss at most once.'
 
   return (
     <div className="screen">
