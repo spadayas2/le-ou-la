@@ -34,7 +34,7 @@ export function MapScreen({ progress, today, onOpenLevel, onDaily, onToggleMute,
     <div className="screen">
       <header className="map-bar">
         <div>
-          <h1 className="brand">French Swipe</h1>
+          <h1 className="brand">Le ou La</h1>
           <p className="tagline">Masculine, feminine, by heart</p>
         </div>
         <button type="button" className="icon-btn" onClick={onToggleMute} aria-label={progress.muted ? 'Turn sound on' : 'Turn sound off'} aria-pressed={progress.muted}>
