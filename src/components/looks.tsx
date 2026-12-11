@@ -61,7 +61,7 @@ export function Animal({ id, className = '' }: { id: string; className?: string 
 
 export function Face({ id }: { id: string; locked?: boolean }) {
   return (
-    <svg className="face" viewBox="0 0 72 72" aria-hidden="true">
+    <svg className="look-icon" viewBox="0 0 72 72" aria-hidden="true">
       {id === 'rabbit' && <RabbitToken />}
       {id === 'fox' && <FoxToken />}
       {id === 'bear' && <BearToken />}

@@ -367,21 +367,16 @@ button { font: inherit; color: inherit; }
   height: 36px;
 }
 
-.companion-badge .face {
+.companion-badge .look-icon {
   width: 36px;
   height: 36px;
+  display: block;
 }
 
 .companion-tag {
   font-size: 12px;
   font-weight: 800;
   line-height: 1.1;
-}
-
-.face {
-  width: 72px;
-  height: 72px;
-  display: block;
 }
 
 .bubble {
