@@ -1,6 +1,7 @@
 import { uniqueCards } from './data'
 import { daysBetween } from './logic'
-import type { Attempt, Progress, WordCard, WordMemory } from './types'
+import type { Attempt, Progress, Slot, WordCard, WordMemory, Worn } from './types'
+import { CHEST_AT, animals, itemById } from './wardrobe'
 
 const KEY = 'french-swipe-v1'
 
@@ -13,7 +14,30 @@ export function defaultProgress(): Progress {
     muted: false,
     dailyDone: null,
     look: 'cat',
+    owned: [],
+    worn: {},
+    chests: 0,
+    offer: null,
   }
+}
+
+function tidy(progress: Progress): Progress {
+  const owned = Array.isArray(progress.owned)
+    ? [...new Set(progress.owned.filter((id) => itemById(id)))]
+    : []
+  const worn: Worn = {}
+  for (const [slot, id] of Object.entries(progress.worn ?? {})) {
+    const item = id ? itemById(id) : undefined
+    if (item && item.slot === slot && owned.includes(item.id)) worn[slot as Slot] = item.id
+  }
+  const offer = Array.isArray(progress.offer)
+    ? progress.offer.filter((id) => itemById(id) && !owned.includes(id))
+    : []
+  const look = animals.some((animal) => animal.id === progress.look) ? progress.look : 'cat'
+  const total = Object.values(progress.stars ?? {}).reduce((sum, value) => sum + value, 0)
+  const earned = CHEST_AT.filter((at) => total >= at).length
+  const chests = Math.min(Number.isFinite(progress.chests) ? Math.max(0, Math.floor(progress.chests)) : 0, earned)
+  return { ...progress, owned, worn, look, chests, offer: offer.length > 0 ? offer : null }
 }
 
 export function loadProgress(): Progress {
@@ -21,10 +45,22 @@ export function loadProgress(): Progress {
     const raw = localStorage.getItem(KEY)
     if (!raw) return defaultProgress()
     const parsed = JSON.parse(raw) as Partial<Progress>
-    return { ...defaultProgress(), ...parsed }
+    return tidy({ ...defaultProgress(), ...parsed })
   } catch {
     return defaultProgress()
   }
+}
+
+export function chestTotal(): number {
+  return CHEST_AT.length
+}
+
+export function chestsEarned(stars: number): number {
+  return CHEST_AT.filter((at) => stars >= at).length
+}
+
+export function chestsReady(progress: Progress): number {
+  return Math.max(0, chestsEarned(starTotal(progress)) - progress.chests)
 }
 
 export function saveProgress(progress: Progress): void {

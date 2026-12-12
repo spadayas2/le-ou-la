@@ -46,6 +46,9 @@ export type WordMemory = {
   lastCorrect: string | null
 }
 
+export type Slot = 'tete' | 'visage' | 'cou' | 'cote'
+export type Worn = Partial<Record<Slot, string>>
+
 export type Progress = {
   stars: Record<string, 1 | 2 | 3>
   cleared: Record<string, true>
@@ -54,4 +57,8 @@ export type Progress = {
   muted: boolean
   dailyDone: string | null
   look: string
+  owned: string[]
+  worn: Worn
+  chests: number
+  offer: string[] | null
 }

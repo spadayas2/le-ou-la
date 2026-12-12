@@ -229,7 +229,7 @@ export function PlayScreen({ title, cards, starRule, guide = false, muted, onTog
     if (stopListen.current || !micOnRef.current || stageRef.current !== 'play' || busy.current) return
     if (!speechInputAvailable()) {
       setMicOn(false)
-      setVoiceNote('Voice needs Chrome or Edge.')
+      setVoiceNote('La voix demande Chrome ou Edge.')
       return
     }
     const synth = window.speechSynthesis
@@ -247,24 +247,24 @@ export function PlayScreen({ title, cards, starRule, guide = false, muted, onTog
       if (!result.ok) {
         if (result.reason === 'denied') {
           setMicOn(false)
-          setVoiceNote('Allow the microphone to answer out loud.')
+          setVoiceNote('Autorise le micro pour répondre à voix haute.')
           return
         }
         if (result.reason === 'no-mic') {
           setMicOn(false)
-          setVoiceNote('No microphone found.')
+          setVoiceNote('Aucun micro trouvé.')
           return
         }
         if (result.reason === 'unavailable') {
           setMicOn(false)
-          setVoiceNote('Voice needs Chrome or Edge.')
+          setVoiceNote('La voix demande Chrome ou Edge.')
           return
         }
         if (result.reason === 'failed') {
           voiceMisses.current += 1
           if (voiceMisses.current >= 3) {
             setMicOn(false)
-            setVoiceNote('The microphone stopped. Tap to try again.')
+            setVoiceNote('Le micro s’est arrêté. Touche pour réessayer.')
             return
           }
         } else {
@@ -280,7 +280,7 @@ export function PlayScreen({ title, cards, starRule, guide = false, muted, onTog
         .find((item) => item !== null) ?? null
       if (!next) {
         const heard = result.transcripts[0]?.trim()
-        setVoiceNote(heard ? `Heard “${heard}”. Say le or la.` : 'Say le or la.')
+        setVoiceNote(heard ? `J’ai entendu « ${heard} ». Dis le ou la.` : 'Dis le ou la.')
         scheduleListen(320)
         return
       }
@@ -411,13 +411,13 @@ export function PlayScreen({ title, cards, starRule, guide = false, muted, onTog
               )}
               {stage === 'reveal' && (
                 <>
-                  <p className="kicker">{choice === 'help' ? 'Let’s see it' : 'Here it is'}</p>
+                  <p className="kicker">{choice === 'help' ? 'Voyons' : 'Voici'}</p>
                   <p className={card.reveal.length > 20 ? 'reveal-text long' : 'reveal-text'} lang="fr" style={{ color: answerColor }}>
                     {card.reveal}
                   </p>
                   {card.hint && <p className="hint">{card.hint}</p>}
                   <button ref={continueBtn} type="button" className="btn" onClick={continueReveal}>
-                    Continue
+                    Continuer
                   </button>
                 </>
               )}
@@ -445,24 +445,24 @@ export function PlayScreen({ title, cards, starRule, guide = false, muted, onTog
           className={micOn ? `say-btn on${listening ? ' live' : ''}` : 'say-btn'}
           onClick={onSay}
           aria-pressed={micOn}
-          aria-label={micOn ? 'Turn the microphone off' : 'Turn the microphone on'}
+          aria-label={micOn ? 'Éteindre le micro' : 'Allumer le micro'}
         >
           <MicIcon />
-          {micOn ? 'Listening' : 'Speak'}
+          {micOn ? 'J’écoute' : 'Parler'}
         </button>
         <p className="say-note" role="status">{voiceNote ?? ''}</p>
       </div>
       <div className="legend">
         <span style={{ transform: `scale(${1 + leanLeft * 0.06})` }}>
           <b className="le">le</b>
-          <small>masculine</small>
+          <small>masculin</small>
         </span>
         <span style={{ transform: `scale(${1 + leanRight * 0.06})` }}>
           <b className="la">la</b>
-          <small>feminine</small>
+          <small>féminin</small>
         </span>
       </div>
-      <p className="keys">Arrow keys work too</p>
+      <p className="keys">Les flèches marchent aussi</p>
     </div>
   )
 }

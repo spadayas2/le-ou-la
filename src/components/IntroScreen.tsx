@@ -14,8 +14,8 @@ type Props = {
 
 export function IntroScreen({ level, eyebrow, muted, onToggleMute, onBack, onStart }: Props) {
   const starLine = level.starRule === 'perfect'
-    ? 'Three stars means every first swipe is right.'
-    : 'Three stars means you miss at most once.'
+    ? 'Trois étoiles : chaque premier geste est juste.'
+    : 'Trois étoiles : une erreur au plus.'
 
   return (
     <div className="screen">
@@ -27,18 +27,18 @@ export function IntroScreen({ level, eyebrow, muted, onToggleMute, onBack, onSta
           <p>{level.rule}</p>
           <div className="example-row">
             <p className="example" lang="fr">{level.example}</p>
-            <button type="button" className="icon-btn" aria-label="Hear the example" onClick={() => speakFrench(level.example)}>
+            <button type="button" className="icon-btn" aria-label="Écouter l’exemple" onClick={() => speakFrench(level.example)}>
               <SpeakerIcon />
             </button>
           </div>
         </div>
         <div className="fine-print">
-          <p>Swipe, or tap Speak and leave the mic on.</p>
+          <p>Glisse, ou touche Parler et laisse le micro ouvert.</p>
           <p>{starLine}</p>
-          <p>You clear the level either way. A miss comes back before the end.</p>
+          <p>Tu réussis le niveau dans tous les cas. Une erreur revient avant la fin.</p>
         </div>
         <div className="actions">
-          <button type="button" className="btn" onClick={onStart}>Start</button>
+          <button type="button" className="btn" onClick={onStart}>Commencer</button>
         </div>
       </div>
     </div>

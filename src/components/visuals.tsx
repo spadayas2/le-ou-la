@@ -1,87 +1,86 @@
-import { useId } from 'react'
-import { Animal, isWear } from './looks'
+import type { Worn } from '../types'
+import { Animal, isAnimal } from './looks'
 
 type Props = {
   className?: string
   look?: string
+  worn?: Worn
 }
 
-export function Mascot({ className = '', look = 'cat' }: Props) {
-  if (look !== 'cat' && !isWear(look)) return <Animal id={look} className={`mascot ${className}`} />
+export function Mascot({ className = '', look = 'cat', worn = {} }: Props) {
+  return <Animal id={isAnimal(look) ? look : 'cat'} worn={worn} className={`mascot ${className}`} />
+}
+
+export function ChestIcon({ state, className = '' }: { state: 'locked' | 'ready' | 'open'; className?: string }) {
+  const grey = state === 'locked'
+  const body = grey ? '#d8cbbf' : '#b9794a'
+  const bodyLip = grey ? '#c4b5a7' : '#96592f'
+  const lid = grey ? '#e6dbd0' : '#d48e56'
+  const band = grey ? '#c9baab' : '#ffc800'
+  const lock = grey ? '#b3a394' : '#f2a900'
+  const key = grey ? '#9d8d7e' : '#7a4a24'
+  const lidParts = (
+    <>
+      <path fill={lid} d="M7 30V26C7 13 19 8 32 8C45 8 57 13 57 26V30Z" />
+      <rect fill={band} x="14" y="13" width="6" height="17" />
+      <rect fill={band} x="44" y="13" width="6" height="17" />
+    </>
+  )
   return (
-    <svg className={`mascot cat ${className}`} viewBox="0 0 160 150" aria-hidden="true">
-      <path className="ear" d="M34 80C22 52 26 24 46 12c16 8 26 28 22 52-8 8-22 14-34 16z" />
-      <path className="ear" d="M126 80c12-28 8-56-12-68-16 8-26 28-22 52 8 8 22 14 34 16z" />
-      <path className="inner" d="M40 70c-6-18-2-36 12-44 10 8 14 22 10 38-8 4-16 6-22 6z" />
-      <path className="inner" d="M120 70c6-18 2-36-12-44-10 8-14 22-10 38 8 4 16 6 22 6z" />
-      <circle className="head" cx="80" cy="98" r="44" />
-      <path className="blaze" d="M80 92c6 8 16 16 22 24 6 10 4 22-22 24-26-2-28-14-22-24 6-8 16-16 22-24z" />
-      <circle className="eye" cx="56" cy="96" r="6" />
-      <circle className="eye" cx="104" cy="96" r="6" />
-      <ellipse className="nose" cx="80" cy="118" rx="8" ry="5.5" />
-      <path className="smile" d="M72 126c3 5 13 5 16 0" />
-      <path className="whisker" d="M50 112 22 106" />
-      <path className="whisker" d="M48 120 18 122" />
-      <path className="whisker" d="M50 128 24 136" />
-      <path className="whisker" d="M110 112c10-2 22-4 30-1" />
-      <path className="whisker" d="M112 120c10 1 24 2 32 5" />
-      <path className="whisker" d="M110 128c8 4 18 8 26 12" />
-      {look === 'bow' && (
+    <svg className={`chest-icon ${state} ${className}`} viewBox="0 0 64 60" overflow="visible" aria-hidden="true">
+      <rect fill={bodyLip} x="7" y="29" width="50" height="26" rx="7" />
+      <rect fill={body} x="7" y="26" width="50" height="26" rx="7" />
+      <rect fill={band} x="14" y="26" width="6" height="26" />
+      <rect fill={band} x="44" y="26" width="6" height="26" />
+      {state === 'open' ? (
         <>
-          <path fill="#e23b6c" d="M80 34C70 16 46 14 42 28c10 8 24 10 38 6z" />
-          <path fill="#e23b6c" d="M80 34c10-18 34-20 38-6-10 8-24 10-38 6z" />
-          <circle fill="#c21e52" cx="80" cy="36" r="6" />
+          <rect fill="#5b3a22" x="9" y="24" width="46" height="8" rx="4" />
+          <circle fill="#ffc800" cx="22" cy="23" r="5" />
+          <circle fill="#ffd84d" cx="33" cy="20" r="6" />
+          <circle fill="#f2a900" cx="44" cy="23" r="4.6" />
+          <path fill="#fff" d="M32 2L34 8L40 10L34 12L32 18L30 12L24 10L30 8Z" />
+          <g transform="rotate(-34 9 26)">{lidParts}</g>
+        </>
+      ) : (
+        <>
+          <rect fill={bodyLip} x="7" y="25" width="50" height="3" />
+          {lidParts}
+          <rect fill={lock} x="26" y="23" width="12" height="14" rx="3.4" />
+          <circle fill={key} cx="32" cy="28.6" r="2.2" />
+          <rect fill={key} x="31" y="29" width="2" height="4.6" rx="1" />
         </>
       )}
-      {look === 'glasses' && (
-        <>
-          <circle fill="none" stroke="#3d2c24" strokeWidth="3.2" cx="56" cy="96" r="14" />
-          <circle fill="none" stroke="#3d2c24" strokeWidth="3.2" cx="104" cy="96" r="14" />
-          <path fill="none" stroke="#3d2c24" strokeWidth="3.2" strokeLinecap="round" d="M70 96h20" />
-        </>
-      )}
-      {look === 'flower' && (
-        <>
-          <circle fill="#f5b400" cx="30" cy="28" r="7" />
-          <circle fill="#f5b400" cx="44" cy="20" r="7" />
-          <circle fill="#f5b400" cx="40" cy="36" r="7" />
-          <circle fill="#f5b400" cx="24" cy="36" r="7" />
-          <circle fill="#f5b400" cx="18" cy="24" r="7" />
-          <circle fill="#e23b6c" cx="32" cy="28" r="5.5" />
-        </>
-      )}
-      {look === 'scarf' && (
-        <>
-          <path fill="#128a96" d="M46 124c8 12 60 12 68 0 4 16-10 24-34 24S42 140 46 124z" />
-          <path fill="#0e6e78" d="M72 140c3 12 8 16 12 12 2-8-1-14-4-18z" />
-        </>
+      {state === 'ready' && (
+        <path fill="#fff" stroke="#ffc800" strokeWidth="1.4" strokeLinejoin="round" d="M54 4L56 9L61 11L56 13L54 18L52 13L47 11L52 9Z" />
       )}
     </svg>
   )
 }
 
-const starPath = 'M12 2.5c.45 0 .8.35 1 .9l1.35 3.75c.15.45.55.75 1.05.8l4.15.4c.65.07.95.85.5 1.27l-3.15 2.73c-.35.3-.5.77-.38 1.2l.93 4.05c.17.62-.5 1.12-1.07.8l-3.73-2.1c-.4-.22-.9-.22-1.3 0l-3.73 2.1c-.57.32-1.24-.18-1.07-.8l.93-4.05c.12-.43-.03-.9-.38-1.2l-3.15-2.73c-.45-.42-.15-1.2.5-1.27l4.15-.4c.5-.05.9-.35 1.05-.8l1.35-3.75c.2-.55.55-.9 1-.9z'
+function starPoints(outer: number, inner: number): string {
+  const points: string[] = []
+  for (let i = 0; i < 10; i += 1) {
+    const angle = -Math.PI / 2 + (i * Math.PI) / 5
+    const radius = i % 2 === 0 ? outer : inner
+    points.push(`${(12 + radius * Math.cos(angle)).toFixed(2)},${(13 + radius * Math.sin(angle)).toFixed(2)}`)
+  }
+  return points.join(' ')
+}
+
+const star = starPoints(8.4, 4.5)
 
 export function StarRow({ value, big = false }: { value: number; big?: boolean }) {
-  const grad = `star-gold-${useId().replace(/:/g, '')}`
   return (
-    <span className={big ? 'stars big' : 'stars'} aria-label={`${value} of 3 stars`}>
-      <svg className="star-defs" aria-hidden="true">
-        <defs>
-          <linearGradient id={grad} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ffe7a3" />
-            <stop offset="55%" stopColor="#f5c043" />
-            <stop offset="100%" stopColor="#e2a322" />
-          </linearGradient>
-        </defs>
-      </svg>
+    <span className={big ? 'stars big' : 'stars'} aria-label={`${value} sur 3 étoiles`}>
       {[0, 1, 2].map((index) => (
         <span key={index} className={`star-tilt t${index}`}>
           <svg viewBox="0 0 24 24" className={index < value ? 'star on' : 'star'}>
-            <path className="star-base" d={starPath} />
+            <polygon className="star-base-lip" points={star} transform="translate(0 1.8)" />
+            <polygon className="star-base" points={star} />
             <g className="star-fill">
-              <path fill={`url(#${grad})`} d={starPath} />
-              <ellipse className="star-shine" cx="11.1" cy="8.4" rx="1.35" ry="0.85" />
+              <polygon className="star-lip" points={star} transform="translate(0 1.8)" />
+              <polygon className="star-face" points={star} />
+              <ellipse className="star-shine" cx="8.6" cy="8.4" rx="1.5" ry="0.8" transform="rotate(-38 8.6 8.4)" />
             </g>
           </svg>
         </span>
@@ -93,7 +92,9 @@ export function StarRow({ value, big = false }: { value: number; big?: boolean }
 export function StarMark() {
   return (
     <svg className="hero-star" viewBox="0 0 24 24" aria-hidden="true">
-      <path d={starPath} />
+      <polygon className="star-lip" points={star} transform="translate(0 1.8)" />
+      <polygon className="star-face" points={star} />
+      <ellipse className="star-shine" cx="8.6" cy="8.4" rx="1.5" ry="0.8" transform="rotate(-38 8.6 8.4)" />
     </svg>
   )
 }

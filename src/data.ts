@@ -1,12 +1,12 @@
 import type { Level, WordCard, World } from './types'
 
-const tion = 'Ends in -tion or -sion, so it is feminine.'
-const ette = 'Ends in -ette, so it is feminine.'
-const age = 'Ends in -age, so it is usually masculine.'
-const ageBreak = 'Most -age words are masculine. Plage, page, cage, image, and rage are feminine.'
-const etteBreak = 'Most -ette words are feminine. Squelette is masculine.'
-const noEnding = 'No ending rule here. Learn the article with the noun.'
-const phraseHint = 'Swipe the gender of the noun. The phrase uses its article.'
+const tion = 'Ça finit par -tion ou -sion, donc c’est féminin.'
+const ette = 'Ça finit par -ette, donc c’est féminin.'
+const age = 'Ça finit par -age, donc c’est en général masculin.'
+const ageBreak = 'La plupart des mots en -age sont masculins. Plage, page, cage, image et rage sont féminins.'
+const etteBreak = 'La plupart des mots en -ette sont féminins. Squelette est masculin.'
+const noEnding = 'Pas de règle de terminaison ici. Apprends l’article avec le nom.'
+const phraseHint = 'Glisse le genre du nom. La phrase prend son article.'
 
 function word(
   noun: string,
@@ -30,7 +30,7 @@ const endings: Level[] = [
   {
     id: 'tion',
     title: '-tion',
-    rule: 'Words ending in -tion or -sion are feminine.',
+    rule: 'Les mots en -tion ou -sion sont féminins.',
     example: 'la nation',
     starRule: 'perfect',
     cards: [
@@ -41,13 +41,13 @@ const endings: Level[] = [
       word('télévision', 'f', 'la télévision', tion),
       word('solution', 'f', 'la solution', tion),
       word('passion', 'f', 'la passion', tion),
-      word('attention', 'f', "l’attention", 'Attention is feminine. Before a vowel, la becomes l’.'),
+      word('attention', 'f', "l’attention", 'Attention est féminin. Devant une voyelle, la devient l’.'),
     ],
   },
   {
     id: 'ette',
     title: '-ette',
-    rule: 'Words ending in -ette are feminine.',
+    rule: 'Les mots en -ette sont féminins.',
     example: 'la baguette',
     starRule: 'perfect',
     cards: [
@@ -64,7 +64,7 @@ const endings: Level[] = [
   {
     id: 'age',
     title: '-age',
-    rule: 'Words ending in -age are masculine.',
+    rule: 'Les mots en -age sont masculins.',
     example: 'le fromage',
     starRule: 'perfect',
     cards: [
@@ -80,8 +80,8 @@ const endings: Level[] = [
   },
   {
     id: 'mix',
-    title: 'Mixed',
-    rule: 'The endings you just learned, shuffled together.',
+    title: 'Mélangé',
+    rule: 'Les terminaisons que tu viens d’apprendre, mélangées.',
     example: 'la nation',
     starRule: 'oneMiss',
     cards: [
@@ -98,14 +98,14 @@ const endings: Level[] = [
   {
     id: 'exceptions',
     title: 'Exceptions',
-    rule: 'A few common words break the ending rule.',
+    rule: 'Quelques mots courants cassent la règle.',
     example: 'la plage',
     starRule: 'oneMiss',
     cards: [
       word('plage', 'f', 'la plage', ageBreak),
       word('page', 'f', 'la page', ageBreak),
       word('cage', 'f', 'la cage', ageBreak),
-      word('image', 'f', "l’image", 'Image is one of the feminine -age words. Before a vowel: l’image.'),
+      word('image', 'f', "l’image", 'Image est un des mots en -age féminins. Devant une voyelle : l’image.'),
       word('rage', 'f', 'la rage', ageBreak),
       word('squelette', 'm', 'le squelette', etteBreak),
       word('fromage', 'm', 'le fromage', age),
@@ -117,8 +117,8 @@ const endings: Level[] = [
 const everyday: Level[] = [
   {
     id: 'time',
-    title: 'Time',
-    rule: 'Time words you already meet in class. No ending will save you.',
+    title: 'Le temps',
+    rule: 'Les mots du temps. Ici, aucune terminaison ne t’aide.',
     example: 'le jour',
     starRule: 'oneMiss',
     cards: [
@@ -128,31 +128,31 @@ const everyday: Level[] = [
       word('nuit', 'f', 'la nuit', noEnding),
       word('matin', 'm', 'le matin', noEnding),
       word('semaine', 'f', 'la semaine', noEnding),
-      word('année', 'f', "l’année", 'Année is feminine. Before a vowel: l’année.'),
-      word('heure', 'f', "l’heure", 'Heure is feminine. The h is silent: l’heure.'),
+      word('année', 'f', "l’année", 'Année est féminin. Devant une voyelle : l’année.'),
+      word('heure', 'f', "l’heure", 'Heure est féminin. Le h est muet : l’heure.'),
     ],
   },
   {
     id: 'life',
-    title: 'Life',
-    rule: 'People and everyday things. Say the article with the noun.',
+    title: 'La vie',
+    rule: 'Les gens et les choses de tous les jours. Dis l’article avec le nom.',
     example: 'la vie',
     starRule: 'oneMiss',
     cards: [
       word('vie', 'f', 'la vie', noEnding),
       word('monde', 'm', 'le monde', noEnding),
-      word('homme', 'm', "l’homme", 'Homme is masculine. The h is silent: l’homme.'),
+      word('homme', 'm', "l’homme", 'Homme est masculin. Le h est muet : l’homme.'),
       word('femme', 'f', 'la femme', noEnding),
-      word('personne', 'f', 'la personne', 'Personne is always feminine, even when you mean a man.'),
+      word('personne', 'f', 'la personne', 'Personne est toujours féminin, même pour un homme.'),
       word('travail', 'm', 'le travail', noEnding),
-      word('école', 'f', "l’école", 'École is feminine. Before a vowel: l’école.'),
+      word('école', 'f', "l’école", 'École est féminin. Devant une voyelle : l’école.'),
       word('chose', 'f', 'la chose', noEnding),
     ],
   },
   {
     id: 'home',
-    title: 'Home',
-    rule: 'The room around you.',
+    title: 'La maison',
+    rule: 'La pièce autour de toi.',
     example: 'la chaise',
     starRule: 'oneMiss',
     cards: [
@@ -168,8 +168,8 @@ const everyday: Level[] = [
   },
   {
     id: 'town',
-    title: 'Town',
-    rule: 'Out in town. Same idea: the chunk, not the bare noun.',
+    title: 'La ville',
+    rule: 'En ville. Même idée : le groupe de mots, pas le nom tout seul.',
     example: 'la rue',
     starRule: 'oneMiss',
     cards: [
@@ -186,13 +186,13 @@ const everyday: Level[] = [
 ]
 
 const sentence = (noun: string, gender: 'm' | 'f', reveal: string, prompt: string, hint = phraseHint) =>
-  word(noun, gender, reveal, hint, { kicker: 'Which article?', prompt })
+  word(noun, gender, reveal, hint, { kicker: 'Quel article ?', prompt })
 
 const sentences: Level[] = [
   {
     id: 'at-home',
-    title: 'At home',
-    rule: 'Swipe the gender. The card shows the phrase you are building.',
+    title: 'À la maison',
+    rule: 'Glisse le genre. La carte montre la phrase que tu construis.',
     example: 'la chaise est grande',
     starRule: 'oneMiss',
     cards: [
@@ -208,8 +208,8 @@ const sentences: Level[] = [
   },
   {
     id: 'outside',
-    title: 'Outside',
-    rule: 'Same swipe, now that you are out of the house.',
+    title: 'Dehors',
+    rule: 'Le même geste, maintenant dehors.',
     example: 'le train est rapide',
     starRule: 'oneMiss',
     cards: [
@@ -219,7 +219,7 @@ const sentences: Level[] = [
       sentence('parc', 'm', 'le parc est grand', '___ parc est grand'),
       sentence('rue', 'f', 'la rue est longue', '___ rue est longue'),
       sentence('magasin', 'm', 'le magasin est ouvert', '___ magasin est ouvert'),
-      sentence('école', 'f', "l’école est grande", '___ école est grande', 'École is feminine. Before a vowel, la becomes l’.'),
+      sentence('école', 'f', "l’école est grande", '___ école est grande', 'École est féminin. Devant une voyelle, la devient l’.'),
       sentence('temps', 'm', 'le temps est beau', '___ temps est beau'),
     ],
   },
@@ -231,24 +231,24 @@ const agree = (
   reveal: string,
   prompt: string,
   hint: string,
-) => word(noun, gender, reveal, hint, { kicker: 'Make it agree', prompt })
+) => word(noun, gender, reveal, hint, { kicker: 'Fais l’accord', prompt })
 
 const agreement: Level[] = [
   {
     id: 'adjectives',
-    title: 'Adjectives',
-    rule: 'You already know the gender. The adjective has to follow it.',
+    title: 'Adjectifs',
+    rule: 'Tu connais déjà le genre. L’adjectif doit suivre.',
     example: 'la maison est grande',
     starRule: 'oneMiss',
     cards: [
-      agree('maison', 'f', 'la maison est grande', 'grand or grande?', 'Maison is feminine, so grand becomes grande.'),
-      agree('jardin', 'm', 'le jardin est grand', 'grand or grande?', 'Jardin is masculine, so the adjective stays grand.'),
-      agree('chat', 'm', 'le chat est petit', 'petit or petite?', 'Chat is masculine, so the adjective stays petit.'),
-      agree('fleur', 'f', 'la fleur est petite', 'petit or petite?', 'Fleur is feminine, so petit becomes petite.'),
-      agree('jour', 'm', 'le jour est beau', 'beau or belle?', 'Jour is masculine: beau. The feminine form is belle.'),
-      agree('nuit', 'f', 'la nuit est belle', 'beau or belle?', 'Nuit is feminine: belle.'),
-      agree('gâteau', 'm', 'le gâteau est bon', 'bon or bonne?', 'Gâteau is masculine, so the adjective stays bon.'),
-      agree('soupe', 'f', 'la soupe est bonne', 'bon or bonne?', 'Soupe is feminine, so bon becomes bonne.'),
+      agree('maison', 'f', 'la maison est grande', 'grand ou grande ?', 'Maison est féminin, donc grand devient grande.'),
+      agree('jardin', 'm', 'le jardin est grand', 'grand ou grande ?', 'Jardin est masculin, donc l’adjectif reste grand.'),
+      agree('chat', 'm', 'le chat est petit', 'petit ou petite ?', 'Chat est masculin, donc l’adjectif reste petit.'),
+      agree('fleur', 'f', 'la fleur est petite', 'petit ou petite ?', 'Fleur est féminin, donc petit devient petite.'),
+      agree('jour', 'm', 'le jour est beau', 'beau ou belle ?', 'Jour est masculin : beau. La forme féminine est belle.'),
+      agree('nuit', 'f', 'la nuit est belle', 'beau ou belle ?', 'Nuit est féminin : belle.'),
+      agree('gâteau', 'm', 'le gâteau est bon', 'bon ou bonne ?', 'Gâteau est masculin, donc l’adjectif reste bon.'),
+      agree('soupe', 'f', 'la soupe est bonne', 'bon ou bonne ?', 'Soupe est féminin, donc bon devient bonne.'),
     ],
   },
 ]
@@ -256,32 +256,32 @@ const agreement: Level[] = [
 export const worlds: World[] = [
   {
     id: 'endings',
-    title: 'Endings',
-    subtitle: 'Trust the pattern',
+    title: 'Terminaisons',
+    subtitle: 'Fie-toi au modèle',
     accent: '#1496A6',
     onAccent: '#FFFFFF',
     levels: endings,
   },
   {
     id: 'everyday',
-    title: 'Everyday',
-    subtitle: 'Words from class',
+    title: 'Le quotidien',
+    subtitle: 'Les mots du cours',
     accent: '#E23B6C',
     onAccent: '#FFFFFF',
     levels: everyday,
   },
   {
     id: 'sentences',
-    title: 'Sentences',
-    subtitle: 'Gender in a phrase',
+    title: 'Les phrases',
+    subtitle: 'Le genre dans la phrase',
     accent: '#5B45C6',
     onAccent: '#FFFFFF',
     levels: sentences,
   },
   {
     id: 'agreement',
-    title: 'Agreement',
-    subtitle: 'The adjective follows',
+    title: 'L’accord',
+    subtitle: 'L’adjectif suit',
     accent: '#F5B400',
     onAccent: '#3D2C24',
     levels: agreement,

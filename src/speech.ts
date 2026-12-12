@@ -1,11 +1,48 @@
 import { elidedSpeech } from './logic'
 
+type VoiceInfo = { name: string; lang: string; localService?: boolean }
+
+const FEMALE = [
+  'denise', 'eloise', 'éloïse', 'vivienne', 'brigitte', 'celeste', 'céleste', 'coralie', 'jacqueline', 'josephine',
+  'yvette', 'hortense', 'julie', 'amelie', 'amélie', 'audrey', 'aurelie', 'aurélie', 'marie', 'virginie', 'lea', 'léa',
+  'sylvie', 'charline', 'ariane', 'female', 'femme', 'thierry-f',
+]
+const MALE = [
+  'henri', 'remy', 'rémy', 'claude', 'antoine', 'jean', 'paul', 'thomas', 'maurice', 'fabrice', 'alain', 'jerome',
+  'jérôme', 'gerard', 'gérard', 'guy', 'nicolas', 'daniel', 'mathieu', 'male', 'homme', 'fred', 'louis',
+]
+const ROBOTIC = ['espeak', 'compact', 'novelty', 'festival', 'mbrola']
+
+export function voiceScore(voice: VoiceInfo): number {
+  const name = voice.name.toLowerCase()
+  const lang = voice.lang.toLowerCase().replace('_', '-')
+  if (!lang.startsWith('fr')) return -Infinity
+  let score = 0
+  if (lang === 'fr-fr') score += 12
+  else if (lang === 'fr-ca' || lang === 'fr-be' || lang === 'fr-ch') score += 4
+  if (/natural|neural|online|premium|enhanced|siri/.test(name)) score += 60
+  if (name.includes('google')) score += 45
+  if (FEMALE.some((item) => name.includes(item))) score += 30
+  if (MALE.some((item) => name.includes(item))) score -= 100
+  if (ROBOTIC.some((item) => name.includes(item))) score -= 80
+  return score
+}
+
+export function pickFrenchVoice<T extends VoiceInfo>(voices: T[]): T | undefined {
+  let best: T | undefined
+  let bestScore = -Infinity
+  for (const voice of voices) {
+    const score = voiceScore(voice)
+    if (score > bestScore) {
+      best = voice
+      bestScore = score
+    }
+  }
+  return best
+}
+
 function frenchVoice(): SpeechSynthesisVoice | undefined {
-  const voices = window.speechSynthesis.getVoices()
-  return (
-    voices.find((voice) => voice.lang.toLowerCase() === 'fr-fr') ??
-    voices.find((voice) => voice.lang.toLowerCase().startsWith('fr'))
-  )
+  return pickFrenchVoice(window.speechSynthesis.getVoices())
 }
 
 export function primeVoices(): void {
@@ -25,9 +62,10 @@ export function speakFrench(text: string): void {
   const synth = window.speechSynthesis
   synth.cancel()
   const utterance = new SpeechSynthesisUtterance(elidedSpeech(text))
-  utterance.lang = 'fr-FR'
-  utterance.rate = 0.94
   const voice = frenchVoice()
+  utterance.lang = voice?.lang ?? 'fr-FR'
+  utterance.rate = 0.92
+  utterance.pitch = 1.04
   if (voice) utterance.voice = voice
   synth.resume()
   synth.speak(utterance)

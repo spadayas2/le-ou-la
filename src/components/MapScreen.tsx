@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react'
 import { levels, worlds } from '../data'
-import { isLevelUnlocked, starTotal } from '../progress'
+import { chestsReady, isLevelUnlocked, starTotal } from '../progress'
 import type { Progress } from '../types'
-import { Animal, Face, companionFor, latestWear, lookOwned, looks } from './looks'
-import { LockIcon, Mascot, MuteIcon, StarMark, StarRow } from './visuals'
+import { CHEST_AT, items } from '../wardrobe'
+import { ChestIcon, LockIcon, Mascot, MuteIcon, StarMark, StarRow } from './visuals'
 
 type Props = {
   progress: Progress
   onOpenLevel: (levelId: string) => void
   onToggleMute: () => void
   onReset: () => void
-  onEquip: (look: string) => void
+  onOpenChest: () => void
+  onOpenWardrobe: () => void
 }
 
-export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onEquip }: Props) {
+export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpenChest, onOpenWardrobe }: Props) {
   const [resetArmed, setResetArmed] = useState(false)
 
   useEffect(() => {
@@ -26,35 +27,54 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onEqui
   const currentId = order.find((id) => isLevelUnlocked(id, progress, order) && !progress.cleared[id])
   const pathComplete = order.every((id) => progress.cleared[id])
   const days = progress.days.length
+  const ready = chestsReady(progress)
 
   return (
     <div className="screen">
       <header className="map-bar">
         <div>
           <h1 className="brand">Le ou La</h1>
-          <p className="tagline">Masculine, feminine, by heart</p>
+          <p className="tagline">Le masculin et le féminin, par cœur</p>
         </div>
-        <button type="button" className="icon-btn" onClick={onToggleMute} aria-label={progress.muted ? 'Turn sound on' : 'Turn sound off'} aria-pressed={progress.muted}>
+        <button type="button" className="icon-btn" onClick={onToggleMute} aria-label={progress.muted ? 'Activer le son' : 'Couper le son'} aria-pressed={progress.muted}>
           <MuteIcon muted={progress.muted} />
         </button>
       </header>
       <div className="scroll">
         <section className="hero">
-          <Mascot look={lookOwned(progress.look, stars) ? progress.look : 'cat'} />
+          <button type="button" className="hero-mascot" onClick={onOpenWardrobe} aria-label="Ouvrir la garde-robe">
+            <Mascot look={progress.look} worn={progress.worn} />
+          </button>
           <div className="hero-score">
             <p className="hero-count">
               <span>{stars}</span>
               <StarMark />
             </p>
-            <p className="hero-label">{stars === 1 ? 'star' : 'stars'}</p>
-            {pathComplete && <p className="hero-note">Path complete. Replay any level for a cleaner pass.</p>}
+            <p className="hero-label">{stars === 1 ? 'étoile' : 'étoiles'}</p>
+            {pathComplete && <p className="hero-note">Chemin terminé. Rejoue un niveau pour un passage plus net.</p>}
           </div>
         </section>
 
-        <p className="day-pill">{days === 0 ? 'New here' : days === 1 ? '1 day practiced' : `${days} days practiced`}</p>
+        <div className="pills">
+          <p className="day-pill">{days === 0 ? 'Première visite' : days === 1 ? '1 jour' : `${days} jours`}</p>
+          <button type="button" className="day-pill pill-btn" onClick={onOpenWardrobe}>
+            Garde-robe · {progress.owned.length}/{items.length}
+          </button>
+        </div>
 
-        {worlds.map((world) => {
+        {ready > 0 && (
+          <button type="button" className="chest-banner" onClick={onOpenChest}>
+            <ChestIcon state="ready" />
+            <span>{ready === 1 ? 'Un coffre t’attend !' : `${ready} coffres t’attendent !`}</span>
+            <b>Ouvrir</b>
+          </button>
+        )}
+
+        {worlds.map((world, worldIndex) => {
           const clearedCount = world.levels.filter((level) => progress.cleared[level.id]).length
+          const chestAt = CHEST_AT[worldIndex]
+          const chestRow = Math.min(1, world.levels.length - 1)
+          const chestState = worldIndex < progress.chests ? 'open' : (chestAt ?? Infinity) <= stars ? 'ready' : 'locked'
           return (
             <section className="world" key={world.id}>
               <div className="world-head" style={{ background: world.accent, color: world.onAccent }}>
@@ -70,18 +90,11 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onEqui
                   const cleared = Boolean(progress.cleared[level.id])
                   const current = level.id === currentId
                   const flip = index % 2 === 1
-                  const guest = companionFor(world.id)
-                  const slot = Math.min(1, world.levels.length - 1)
-                  const showGuest = guest && index === slot
-                  const faceOwned = guest ? lookOwned(guest.face, stars) : false
-                  const wear = guest ? latestWear(guest.wears, stars) : null
-                  const wornId = wear ?? guest?.face ?? 'cat'
-                  const wearing = Boolean(showGuest && faceOwned && progress.look === wornId)
-                  const faceLook = looks.find((item) => item.id === guest?.face)
+                  const showChest = chestAt !== undefined && index === chestRow
                   const copy = (
                     <span className="level-copy">
                       <span className="level-name">{level.title}</span>
-                      {cleared ? <StarRow value={progress.stars[level.id] ?? 1} /> : current ? <span className="play-tag">Play</span> : null}
+                      {cleared ? <StarRow value={progress.stars[level.id] ?? 1} /> : current ? <span className="play-tag">Jouer</span> : null}
                     </span>
                   )
                   return (
@@ -104,25 +117,24 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onEqui
                         </span>
                         <span className="copy right">{flip ? copy : null}</span>
                       </button>
-                      {showGuest && guest && (
-                        <button
-                          type="button"
-                          className={`companion${flip ? ' on-left' : ' on-right'}${faceOwned ? '' : ' locked'}${wearing ? ' wearing' : ''}`}
-                          disabled={!faceOwned}
-                          aria-pressed={wearing}
-                          aria-label={faceOwned ? (wearing ? `Wearing ${faceLook?.name ?? 'this'}. Tap to wear the cat again.` : `Wear the ${faceLook?.name ?? 'companion'}`) : `${faceLook?.name ?? 'Companion'} unlocks at ${faceLook?.stars ?? 0} stars`}
-                          onClick={() => onEquip(wearing ? 'cat' : wornId)}
-                        >
-                          <span className="companion-art">
-                            <Animal id={guest.face} className="companion-face" />
-                            {wear && (
-                              <span className="companion-badge">
-                                <Face id={wear} />
-                              </span>
-                            )}
-                          </span>
-                          {!faceOwned && <span className="companion-tag">{faceLook?.stars} stars</span>}
-                        </button>
+                      {showChest && (
+                      <button
+                        type="button"
+                        className={`chest-slot${flip ? ' on-left' : ' on-right'} ${chestState}`}
+                        disabled={chestState !== 'ready'}
+                        onClick={onOpenChest}
+                        aria-label={
+                          chestState === 'ready'
+                            ? 'Ouvrir le coffre'
+                            : chestState === 'open'
+                              ? 'Coffre ouvert'
+                              : `Ce coffre s’ouvre à ${chestAt} étoiles`
+                        }
+                      >
+                        <ChestIcon state={chestState} />
+                        {chestState === 'locked' && <span className="chest-tag">{chestAt} étoiles</span>}
+                        {chestState === 'ready' && <span className="chest-tag go">Ouvrir</span>}
+                      </button>
                       )}
                     </div>
                   )
@@ -144,7 +156,7 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onEqui
             onReset()
           }}
         >
-          {resetArmed ? 'Tap again to reset' : 'Reset progress'}
+          {resetArmed ? 'Touche encore pour effacer' : 'Effacer la progression'}
         </button>
       </div>
     </div>

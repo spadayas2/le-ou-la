@@ -45,8 +45,8 @@ export function heardChoice(transcript: string, noun?: string, gender?: 'm' | 'f
   if (noun && gender && saidElidedNoun(text, noun)) return gender
   const masculine = tokens.some((token) => token === 'le' || token === 'un' || token === 'masculin' || token === 'masculine')
   const feminine = tokens.some((token) => token === 'la' || token === 'une' || token === 'feminin' || token === 'feminine')
-  const help = /sais pas|pas sur|not sure|dont know|do not know/.test(text)
-    || tokens.some((token) => token === 'help' || token === 'passe' || token === 'skip')
+  const help = /sais pas|pas sur|je passe|no se|no lo se|not sure|dont know|do not know/.test(text)
+    || tokens.some((token) => token === 'passe' || token === 'aide' || token === 'ayuda' || token === 'help' || token === 'skip')
 
   if (masculine && !feminine) return 'm'
   if (feminine && !masculine) return 'f'
