@@ -36,8 +36,10 @@ export default function App() {
       const view = window.visualViewport
       const root = document.documentElement
       if (!view) return
-      root.style.setProperty('--vv-height', `${view.height}px`)
-      root.style.setProperty('--vv-top', `${view.offsetTop}px`)
+      const top = view.offsetTop
+      const bottom = Math.max(0, window.innerHeight - top - view.height)
+      root.style.setProperty('--vv-top', `${top}px`)
+      root.style.setProperty('--vv-bottom', `${bottom}px`)
     }
     fit()
     window.visualViewport?.addEventListener('resize', fit)
