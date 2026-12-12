@@ -32,11 +32,27 @@ export default function App() {
 
   useEffect(() => {
     primeVoices()
+    const fit = () => {
+      const view = window.visualViewport
+      const root = document.documentElement
+      if (!view) return
+      root.style.setProperty('--vv-height', `${view.height}px`)
+      root.style.setProperty('--vv-top', `${view.offsetTop}px`)
+    }
+    fit()
+    window.visualViewport?.addEventListener('resize', fit)
+    window.visualViewport?.addEventListener('scroll', fit)
+    window.addEventListener('orientationchange', fit)
     try {
       localStorage.removeItem('french-swipe-theme')
       delete document.documentElement.dataset.theme
     } catch {
       /* storage can be blocked */
+    }
+    return () => {
+      window.visualViewport?.removeEventListener('resize', fit)
+      window.visualViewport?.removeEventListener('scroll', fit)
+      window.removeEventListener('orientationchange', fit)
     }
   }, [])
 

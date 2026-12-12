@@ -19,7 +19,7 @@ export function WardrobeScreen({ progress, muted, onToggleMute, onLook, onWear, 
   return (
     <div className="screen">
       <TopBar title="Garde-robe" muted={muted} onToggleMute={onToggleMute} onBack={onBack} />
-      <div className="scroll wardrobe">
+      <div className="wardrobe-fixed">
         <div className="wardrobe-stage">
           <Mascot className="wardrobe-mascot" look={progress.look} worn={progress.worn} />
           {wearing && (
@@ -43,6 +43,8 @@ export function WardrobeScreen({ progress, muted, onToggleMute, onLook, onWear, 
             </button>
           ))}
         </div>
+      </div>
+      <div className="scroll wardrobe">
 
         <p className="count">{progress.owned.length}/{items.length} accessoires</p>
 
