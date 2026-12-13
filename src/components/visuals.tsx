@@ -109,12 +109,22 @@ export function MiniStar() {
   )
 }
 
-export function CrownIcon() {
+const triStar = starPoints(5.4, 2.9)
+
+export function TriStarIcon() {
+  const spots = [
+    { x: -11, y: 3.6, s: 0.85 },
+    { x: 11, y: 3.6, s: 0.85 },
+    { x: 0, y: -1.8, s: 1.2 },
+  ]
   return (
-    <svg className="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path className="crown-lip" d="M3.5 9 8 13l4-7 4 7 4.5-4-1.6 10.4H5.1Z" transform="translate(0 1.4)" />
-      <path className="crown-face" d="M3.5 9 8 13l4-7 4 7 4.5-4-1.6 10.4H5.1Z" />
-      <circle className="crown-gem" cx="12" cy="15.2" r="1.6" />
+    <svg className="stat-icon tri" viewBox="0 0 44 24" aria-hidden="true">
+      {spots.map((spot, index) => (
+        <g key={index} transform={`translate(${22 + spot.x} ${12 + spot.y}) scale(${spot.s}) translate(-12 -13)`}>
+          <polygon className="star-lip" points={triStar} transform="translate(0 1.6)" />
+          <polygon className="star-face" points={triStar} />
+        </g>
+      ))}
     </svg>
   )
 }

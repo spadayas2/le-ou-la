@@ -4,7 +4,7 @@ import { chestsReady, isLevelUnlocked, starTotal } from '../progress'
 import type { Progress } from '../types'
 import { CHEST_AT, items } from '../wardrobe'
 import { Animal } from './looks'
-import { ChestIcon, CrownIcon, LockIcon, Mascot, MiniStar, MuteIcon, StarRow } from './visuals'
+import { ChestIcon, LockIcon, Mascot, MiniStar, MuteIcon, StarMark, StarRow, TriStarIcon } from './visuals'
 
 type Props = {
   progress: Progress
@@ -43,25 +43,33 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
           <span>{stars}</span>
         </p>
         <p className="stat crown-stat" aria-label={`${perfect} ${perfect === 1 ? 'niveau' : 'niveaux'} à trois étoiles`}>
-          <CrownIcon />
+          <TriStarIcon />
           <span>{perfect}</span>
         </p>
         <button type="button" className="icon-btn small" onClick={onToggleMute} aria-label={progress.muted ? 'Activer le son' : 'Couper le son'} aria-pressed={progress.muted}>
           <MuteIcon muted={progress.muted} />
         </button>
       </div>
-      <header className="map-bar">
-        <div>
-          <h1 className="brand">Le ou La</h1>
-          <p className="tagline">Le masculin et le féminin, par cœur</p>
-        </div>
-      </header>
       <div className="scroll">
+        <header className="title-block">
+          <h1 className="brand">
+            <span className="le">Le</span> <span className="brand-ou">ou</span> <span className="la">La</span>
+          </h1>
+          <p className="tagline">Le masculin et le féminin, par cœur</p>
+        </header>
+
         <section className="hero">
           <button type="button" className="hero-mascot" onClick={onOpenWardrobe} aria-label="Ouvrir la garde-robe">
             <Mascot look={progress.look} worn={progress.worn} />
           </button>
-          {pathComplete && <p className="hero-note">Chemin terminé. Rejoue un niveau pour un passage plus net.</p>}
+          <div className="hero-score">
+            <p className="hero-count">
+              <span>{stars}</span>
+              <StarMark />
+            </p>
+            <p className="hero-label">{stars === 1 ? 'étoile' : 'étoiles'}</p>
+            {pathComplete && <p className="hero-note">Chemin terminé. Rejoue un niveau pour un passage plus net.</p>}
+          </div>
         </section>
 
         <div className="pills">
