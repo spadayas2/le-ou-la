@@ -10,12 +10,14 @@ import { DailyDoneScreen, ResultsScreen } from './components/ResultsScreen'
 import { IntroScreen } from './components/IntroScreen'
 import { MapScreen } from './components/MapScreen'
 import { PlayScreen } from './components/PlayScreen'
+import { TipsScreen } from './components/TipsScreen'
 import { WardrobeScreen } from './components/WardrobeScreen'
 
 type Screen =
   | { name: 'map' }
   | { name: 'chest'; n: number }
   | { name: 'wardrobe' }
+  | { name: 'tips' }
   | { name: 'intro'; levelId: string }
   | { name: 'play'; levelId: string }
   | { name: 'results'; levelId: string; result: RoundResult }
@@ -122,6 +124,7 @@ export default function App() {
         }}
         onOpenChest={openChest}
         onOpenWardrobe={() => setScreen({ name: 'wardrobe' })}
+        onOpenTips={() => setScreen({ name: 'tips' })}
       />
     )
   } else if (screen.name === 'chest') {
@@ -156,6 +159,14 @@ export default function App() {
           })
         }
         onClear={() => setProgress((current) => ({ ...current, worn: {} }))}
+        onBack={goMap}
+      />
+    )
+  } else if (screen.name === 'tips') {
+    body = (
+      <TipsScreen
+        muted={progress.muted}
+        onToggleMute={toggleMute}
         onBack={goMap}
       />
     )

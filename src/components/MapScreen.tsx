@@ -12,9 +12,10 @@ type Props = {
   onReset: () => void
   onOpenChest: () => void
   onOpenWardrobe: () => void
+  onOpenTips: () => void
 }
 
-export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpenChest, onOpenWardrobe }: Props) {
+export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpenChest, onOpenWardrobe, onOpenTips }: Props) {
   const [resetArmed, setResetArmed] = useState(false)
 
   useEffect(() => {
@@ -57,6 +58,7 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
 
         <div className="pills">
           <p className="day-pill">{days === 0 ? 'Première visite' : days === 1 ? '1 jour' : `${days} jours`}</p>
+          <button type="button" className="day-pill pill-btn" onClick={onOpenTips}>Règles</button>
           <button type="button" className="day-pill pill-btn" onClick={onOpenWardrobe}>
             Garde-robe · {progress.owned.length}/{items.length}
           </button>
