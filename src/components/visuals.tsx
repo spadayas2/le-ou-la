@@ -99,6 +99,26 @@ export function StarMark() {
   )
 }
 
+export function MiniStar() {
+  return (
+    <svg className="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <polygon className="star-lip" points={star} transform="translate(0 1.8)" />
+      <polygon className="star-face" points={star} />
+      <ellipse className="star-shine" cx="8.6" cy="8.4" rx="1.5" ry="0.8" transform="rotate(-38 8.6 8.4)" />
+    </svg>
+  )
+}
+
+export function CrownIcon() {
+  return (
+    <svg className="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path className="crown-lip" d="M3.5 9 8 13l4-7 4 7 4.5-4-1.6 10.4H5.1Z" transform="translate(0 1.4)" />
+      <path className="crown-face" d="M3.5 9 8 13l4-7 4 7 4.5-4-1.6 10.4H5.1Z" />
+      <circle className="crown-gem" cx="12" cy="15.2" r="1.6" />
+    </svg>
+  )
+}
+
 export function SpeakerIcon() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">

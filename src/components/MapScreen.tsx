@@ -3,7 +3,8 @@ import { levels, worlds } from '../data'
 import { chestsReady, isLevelUnlocked, starTotal } from '../progress'
 import type { Progress } from '../types'
 import { CHEST_AT, items } from '../wardrobe'
-import { ChestIcon, LockIcon, Mascot, MuteIcon, StarMark, StarRow } from './visuals'
+import { Animal } from './looks'
+import { ChestIcon, CrownIcon, LockIcon, Mascot, MiniStar, MuteIcon, StarRow } from './visuals'
 
 type Props = {
   progress: Progress
@@ -27,33 +28,40 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
   const stars = starTotal(progress)
   const currentId = order.find((id) => isLevelUnlocked(id, progress, order) && !progress.cleared[id])
   const pathComplete = order.every((id) => progress.cleared[id])
+  const perfect = Object.values(progress.stars).filter((value) => value === 3).length
   const days = progress.days.length
   const ready = chestsReady(progress)
 
   return (
     <div className="screen">
+      <div className="stats-bar">
+        <button type="button" className="stat-avatar" onClick={onOpenWardrobe} aria-label="Ouvrir la garde-robe">
+          <Animal id={progress.look} />
+        </button>
+        <p className="stat stars-stat" aria-label={`${stars} ${stars === 1 ? 'étoile' : 'étoiles'}`}>
+          <MiniStar />
+          <span>{stars}</span>
+        </p>
+        <p className="stat crown-stat" aria-label={`${perfect} ${perfect === 1 ? 'niveau' : 'niveaux'} à trois étoiles`}>
+          <CrownIcon />
+          <span>{perfect}</span>
+        </p>
+        <button type="button" className="icon-btn small" onClick={onToggleMute} aria-label={progress.muted ? 'Activer le son' : 'Couper le son'} aria-pressed={progress.muted}>
+          <MuteIcon muted={progress.muted} />
+        </button>
+      </div>
       <header className="map-bar">
         <div>
           <h1 className="brand">Le ou La</h1>
           <p className="tagline">Le masculin et le féminin, par cœur</p>
         </div>
-        <button type="button" className="icon-btn" onClick={onToggleMute} aria-label={progress.muted ? 'Activer le son' : 'Couper le son'} aria-pressed={progress.muted}>
-          <MuteIcon muted={progress.muted} />
-        </button>
       </header>
       <div className="scroll">
         <section className="hero">
           <button type="button" className="hero-mascot" onClick={onOpenWardrobe} aria-label="Ouvrir la garde-robe">
             <Mascot look={progress.look} worn={progress.worn} />
           </button>
-          <div className="hero-score">
-            <p className="hero-count">
-              <span>{stars}</span>
-              <StarMark />
-            </p>
-            <p className="hero-label">{stars === 1 ? 'étoile' : 'étoiles'}</p>
-            {pathComplete && <p className="hero-note">Chemin terminé. Rejoue un niveau pour un passage plus net.</p>}
-          </div>
+          {pathComplete && <p className="hero-note">Chemin terminé. Rejoue un niveau pour un passage plus net.</p>}
         </section>
 
         <div className="pills">

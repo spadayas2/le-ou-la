@@ -167,12 +167,58 @@ button { font: inherit; color: inherit; }
 
 .icon-spacer { width: 44px; height: 44px; }
 
-.hero {
+.stats-bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 18px;
+  gap: 10px;
+  padding: 14px 24px 4px;
 }
+
+.stat-avatar {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  padding: 4px;
+  border: 2px solid var(--lip);
+  border-bottom: 4px solid var(--lip-deep);
+  border-radius: 50%;
+  background: #fff1e0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.stat-avatar:active { transform: translateY(2px); border-bottom-width: 2px; }
+.stat-avatar svg { width: 100%; height: 100%; display: block; }
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 0 6px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+}
+.stat-icon { width: 28px; height: 28px; flex: none; overflow: visible; }
+.stars-stat { color: #e69a00; }
+.crown-stat { color: #c48c00; }
+.crown-face { fill: #ffc800; stroke: #ffc800; stroke-width: 2; stroke-linejoin: round; }
+.crown-lip { fill: #f2a900; stroke: #f2a900; stroke-width: 2; stroke-linejoin: round; }
+.crown-gem { fill: #fff; opacity: 0.85; }
+.stats-bar .icon-btn { margin-left: auto; }
+.icon-btn.small { width: 40px; height: 40px; }
+
+.stats-bar + .map-bar { padding-top: 14px; }
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.hero-note { text-align: center; }
 
 .hero-score {
   display: flex;
