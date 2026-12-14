@@ -1,7 +1,8 @@
 import type { RoundResult, WordCard, Worn } from '../types'
 import { speakFrench } from '../speech'
 import { TopBar } from './TopBar'
-import { Mascot, SpeakerIcon, StarRow } from './visuals'
+import { Confetti, Mascot, SpeakerIcon, StarRow } from './visuals'
+import { Postcard } from './worldart'
 
 type ResultsProps = {
   levelTitle: string
@@ -16,6 +17,9 @@ type ResultsProps = {
   worn: Worn
   chests: number
   onChest: () => void
+  goalReached: boolean
+  postcard: { id: string; title: string; accent: string; gold: boolean } | null
+  onPostcards: () => void
 }
 
 function groupsFor(missed: WordCard[]) {
@@ -29,7 +33,7 @@ function groupsFor(missed: WordCard[]) {
   return [...groups.entries()].slice(0, 3)
 }
 
-export function ResultsScreen({ levelTitle, result, nextTitle, muted, onToggleMute, onNext, onReplay, onMap, look, worn, chests, onChest }: ResultsProps) {
+export function ResultsScreen({ levelTitle, result, nextTitle, muted, onToggleMute, onNext, onReplay, onMap, look, worn, chests, onChest, goalReached, postcard, onPostcards }: ResultsProps) {
   const lead = result.stars === 3
     ? 'Sans faute.'
     : result.stars === 2
@@ -41,11 +45,21 @@ export function ResultsScreen({ levelTitle, result, nextTitle, muted, onToggleMu
   return (
     <div className="screen">
       <TopBar title={levelTitle} muted={muted} onToggleMute={onToggleMute} onBack={onMap} />
+      {(postcard || goalReached) && <Confetti />}
       <div className="results">
         <Mascot className="hop" look={look} worn={worn} />
         <StarRow value={result.stars} big />
         <h1 className="display">{heading}</h1>
         <p className="lead">{lead}</p>
+        {goalReached && <p className="goal-pill">Objectif du jour atteint</p>}
+        {postcard && (
+          <div className="postcard-win">
+            <Postcard id={postcard.id} accent={postcard.accent} gold={postcard.gold} />
+            <p className="kicker">Carte postale débloquée</p>
+            <p className="postcard-win-title">{postcard.title}</p>
+            <button type="button" className="text-btn" onClick={onPostcards}>Voir mes cartes postales</button>
+          </div>
+        )}
         {groups.length > 0 && (
           <div className="recap">
             <p className="kicker">À revoir</p>
@@ -76,24 +90,34 @@ export function ResultsScreen({ levelTitle, result, nextTitle, muted, onToggleMu
   )
 }
 
-export function DailyDoneScreen({
+export function PracticeDoneScreen({
+  title,
+  heading,
+  lead,
   cards,
+  goalReached,
   muted,
   onToggleMute,
   onMap,
 }: {
+  title: string
+  heading: string
+  lead: string
   cards: WordCard[]
+  goalReached: boolean
   muted: boolean
   onToggleMute: () => void
   onMap: () => void
 }) {
   return (
     <div className="screen">
-      <TopBar title="Aujourd’hui" muted={muted} onToggleMute={onToggleMute} onBack={onMap} />
+      <TopBar title={title} muted={muted} onToggleMute={onToggleMute} onBack={onMap} />
+      {goalReached && <Confetti />}
       <div className="results">
         <Mascot className="hop" />
-        <h1 className="display">C’est fait pour aujourd’hui</h1>
-        <p className="lead">Retrouve-les un autre jour et ils seront à toi.</p>
+        <h1 className="display">{heading}</h1>
+        <p className="lead">{lead}</p>
+        {goalReached && <p className="goal-pill">Objectif du jour atteint</p>}
         <ul className="review-list">
           {cards.map((card) => (
             <li key={card.id}>

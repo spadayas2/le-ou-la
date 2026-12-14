@@ -64,9 +64,9 @@ export function elidedSpeech(text: string): string {
 }
 
 export function starsFor(misses: number, rule: StarRule): 1 | 2 | 3 {
-  const three = rule === 'perfect' ? misses === 0 : misses <= 1
-  if (three) return 3
-  if (misses <= 2) return 2
+  const allowed = rule === 'perfect' ? 0 : rule === 'twoMiss' ? 2 : 1
+  if (misses <= allowed) return 3
+  if (misses <= (rule === 'twoMiss' ? 4 : 2)) return 2
   return 1
 }
 

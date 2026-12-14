@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { Worn } from '../types'
 import { Animal, isAnimal } from './looks'
 
@@ -126,6 +127,42 @@ export function TriStarIcon() {
         </g>
       ))}
     </svg>
+  )
+}
+
+export function TrophyIcon() {
+  return (
+    <svg className="trophy-icon" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M9 5H23V13C23 18 19.5 21 16 21C12.5 21 9 18 9 13Z" fill="currentColor" />
+      <path d="M9 7H4C4 12 6 15 10 15M23 7H28C28 12 26 15 22 15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+      <rect x="14.2" y="20" width="3.6" height="5" fill="currentColor" />
+      <rect x="9.5" y="25" width="13" height="3.6" rx="1.8" fill="currentColor" />
+      <polygon points="16,8 17.2,11 20.4,11.2 18,13.2 18.8,16.2 16,14.6 13.2,16.2 14,13.2 11.6,11.2 14.8,11" fill="#fff" fillOpacity="0.85" />
+    </svg>
+  )
+}
+
+const confettiColors = ['#f07018', '#e23b6c', '#128a96', '#f5b400', '#5b45c6', '#6bb86a']
+
+export function Confetti() {
+  return (
+    <div className="confetti" aria-hidden="true">
+      {Array.from({ length: 40 }, (_, i) => (
+        <i
+          key={i}
+          style={
+            {
+              left: `${(i * 37 + 5) % 100}%`,
+              background: confettiColors[i % confettiColors.length],
+              animationDelay: `${(i % 10) * 0.11}s`,
+              animationDuration: `${2.6 + (i % 5) * 0.4}s`,
+              '--drift': `${((i * 53) % 90) - 45}px`,
+              '--turn': `${360 + ((i * 47) % 360)}deg`,
+            } as CSSProperties
+          }
+        />
+      ))}
+    </div>
   )
 }
 

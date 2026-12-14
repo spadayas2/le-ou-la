@@ -15,7 +15,9 @@ type Props = {
 export function IntroScreen({ level, eyebrow, muted, onToggleMute, onBack, onStart }: Props) {
   const starLine = level.starRule === 'perfect'
     ? 'Trois étoiles : chaque premier geste est juste.'
-    : 'Trois étoiles : une erreur au plus.'
+    : level.starRule === 'twoMiss'
+      ? 'Trois étoiles : deux erreurs au plus.'
+      : 'Trois étoiles : une erreur au plus.'
 
   return (
     <div className="screen">

@@ -1,6 +1,7 @@
 import type { Slot } from './types'
 
-export const CHEST_AT = [9, 18, 27, 36]
+export const CHEST_EVERY = 7
+export const CHEST_AT = Array.from({ length: 17 }, (_, index) => CHEST_EVERY * (index + 1))
 
 export type Place = 'eyes' | 'lip' | 'cheek'
 
@@ -36,6 +37,9 @@ export const items: Item[] = [
   { id: 'hockey', slot: 'tete', name: 'Casque de hockey', origin: 'Québec' },
   { id: 'erable', slot: 'tete', name: 'Feuille d’érable', origin: 'Québec' },
   { id: 'tour', slot: 'tete', name: 'Casquette du Tour', origin: 'France' },
+  { id: 'lavande', slot: 'tete', name: 'Couronne de lavande', origin: 'France' },
+  { id: 'trappeur', slot: 'tete', name: 'Chapeau de trappeur', origin: 'Québec' },
+  { id: 'hautdeforme', slot: 'tete', name: 'Haut-de-forme' },
 
   { id: 'moustache', slot: 'visage', name: 'Moustache', origin: 'France', place: 'lip' },
   { id: 'rondes', slot: 'visage', name: 'Lunettes rondes', place: 'eyes' },
@@ -43,12 +47,16 @@ export const items: Item[] = [
   { id: 'monocle', slot: 'visage', name: 'Monocle', place: 'eyes' },
   { id: 'ski', slot: 'visage', name: 'Lunettes de ski', origin: 'Québec', place: 'eyes' },
   { id: 'fleurdelis', slot: 'visage', name: 'Fleur de lys', origin: 'Québec', place: 'cheek' },
+  { id: 'nezclown', slot: 'visage', name: 'Nez rouge', place: 'eyes' },
+  { id: 'masque', slot: 'visage', name: 'Masque de carnaval', origin: 'France', place: 'eyes' },
 
   { id: 'tricolore', slot: 'cou', name: 'Écharpe tricolore', origin: 'France' },
   { id: 'ceinture', slot: 'cou', name: 'Ceinture fléchée', origin: 'Québec' },
   { id: 'foulard', slot: 'cou', name: 'Foulard rouge', origin: 'France' },
   { id: 'papillon', slot: 'cou', name: 'Nœud papillon' },
   { id: 'fleurdelisee', slot: 'cou', name: 'Écharpe fleurdelisée', origin: 'Québec' },
+  { id: 'medaille', slot: 'cou', name: 'Médaille d’or' },
+  { id: 'cravate', slot: 'cou', name: 'Cravate rouge' },
 
   { id: 'baguette', slot: 'cote', name: 'Baguette', origin: 'France' },
   { id: 'croissant', slot: 'cote', name: 'Croissant', origin: 'France' },
@@ -57,6 +65,9 @@ export const items: Item[] = [
   { id: 'eiffel', slot: 'cote', name: 'Tour Eiffel', origin: 'France' },
   { id: 'drapeau', slot: 'cote', name: 'Drapeau du Québec', origin: 'Québec' },
   { id: 'bagel', slot: 'cote', name: 'Bagel de Montréal', origin: 'Québec' },
+  { id: 'cafe', slot: 'cote', name: 'Café au lait', origin: 'France' },
+  { id: 'fromage', slot: 'cote', name: 'Fromage', origin: 'France' },
+  { id: 'baton', slot: 'cote', name: 'Bâton de hockey', origin: 'Québec' },
 ]
 
 export function itemById(id: string): Item | undefined {

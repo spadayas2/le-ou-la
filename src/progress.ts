@@ -1,6 +1,6 @@
 import { uniqueCards } from './data'
 import { daysBetween } from './logic'
-import type { Attempt, Progress, Slot, WordCard, WordMemory, Worn } from './types'
+import type { Attempt, Progress, Slot, WordCard, WordMemory, Worn, World } from './types'
 import { CHEST_AT, animals, itemById } from './wardrobe'
 
 const KEY = 'french-swipe-v1'
@@ -18,6 +18,8 @@ export function defaultProgress(): Progress {
     worn: {},
     chests: 0,
     offer: null,
+    goal: { day: '', rounds: 0 },
+    goalDays: 0,
   }
 }
 
@@ -37,7 +39,12 @@ function tidy(progress: Progress): Progress {
   const total = Object.values(progress.stars ?? {}).reduce((sum, value) => sum + value, 0)
   const earned = CHEST_AT.filter((at) => total >= at).length
   const chests = Math.min(Number.isFinite(progress.chests) ? Math.max(0, Math.floor(progress.chests)) : 0, earned)
-  return { ...progress, owned, worn, look, chests, offer: offer.length > 0 ? offer : null }
+  const goal =
+    progress.goal && typeof progress.goal.day === 'string' && Number.isFinite(progress.goal.rounds)
+      ? { day: progress.goal.day, rounds: Math.max(0, Math.floor(progress.goal.rounds)) }
+      : { day: '', rounds: 0 }
+  const goalDays = Number.isFinite(progress.goalDays) ? Math.max(0, Math.floor(progress.goalDays)) : 0
+  return { ...progress, owned, worn, look, chests, goal, goalDays, offer: offer.length > 0 ? offer : null }
 }
 
 export function loadProgress(): Progress {
@@ -70,6 +77,7 @@ export function saveProgress(progress: Progress): void {
 export function isLevelUnlocked(levelId: string, progress: Progress, order: string[]): boolean {
   const index = order.indexOf(levelId)
   if (index <= 0) return true
+  if (progress.cleared[levelId]) return true
   return Boolean(progress.cleared[order[index - 1]])
 }
 
@@ -88,11 +96,21 @@ function bump(prev: WordMemory, today: string): WordMemory {
   return prev
 }
 
+// A missed word joins the hard deck and leaves after this many clean first tries.
+const HARD_CLEAN = 2
+
+export const GOAL_TARGET = 3
+
 export function applyAttempts(progress: Progress, attempts: Attempt[], today: string): Progress {
   const words = { ...progress.words }
   for (const attempt of attempts) {
     const prev = words[attempt.id] ?? { strength: 0 as const, lastCorrect: null }
-    words[attempt.id] = attempt.correct ? bump(prev, today) : prev
+    const base = attempt.correct ? bump(prev, today) : prev
+    let hard = prev.hard ?? 0
+    if (!attempt.correct) hard = HARD_CLEAN
+    else if (hard > 0) hard -= 1
+    const { hard: _dropped, ...plain } = base
+    words[attempt.id] = hard > 0 ? { ...plain, hard } : plain
   }
   const days = progress.days.includes(today) ? progress.days : [...progress.days, today]
   return { ...progress, words, days }
@@ -148,4 +166,35 @@ export function dailyCards(progress: Progress, today: string): WordCard[] {
     picked.push(...shuffle(graduated, `${today}:kept`).slice(0, 3 - picked.length))
   }
   return picked
+}
+
+export function hardWords(progress: Progress): WordCard[] {
+  return uniqueCards().filter((card) => (progress.words[card.id]?.hard ?? 0) > 0)
+}
+
+export function hardDeck(progress: Progress, today: string): WordCard[] {
+  const pool = hardWords(progress)
+  return shuffle(pool, `${today}:hard:${pool.length}`).slice(0, 8)
+}
+
+export function goalRounds(progress: Progress, today: string): number {
+  return progress.goal.day === today ? progress.goal.rounds : 0
+}
+
+export function addRound(progress: Progress, today: string): { progress: Progress; reached: boolean } {
+  const before = goalRounds(progress, today)
+  const rounds = before + 1
+  const reached = before < GOAL_TARGET && rounds >= GOAL_TARGET
+  return {
+    progress: { ...progress, goal: { day: today, rounds }, goalDays: progress.goalDays + (reached ? 1 : 0) },
+    reached,
+  }
+}
+
+export function worldDone(world: World, progress: Progress): boolean {
+  return world.levels.every((level) => progress.cleared[level.id])
+}
+
+export function worldGold(world: World, progress: Progress): boolean {
+  return world.levels.every((level) => progress.stars[level.id] === 3)
 }

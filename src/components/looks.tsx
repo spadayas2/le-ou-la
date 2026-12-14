@@ -185,6 +185,44 @@ const hatArt: Record<string, () => ReactNode> = {
       <path fill="none" stroke="#fff4b8" strokeWidth="3" strokeLinecap="round" d="M-18 -12C-14 -20 -6 -22 2 -22" />
     </>
   ),
+  lavande: () => (
+    <>
+      {Array.from({ length: 9 }, (_, i) => {
+        const angle = (Math.PI * (18 + i * 18)) / 180
+        const x = 31 * Math.cos(angle)
+        const y = 6 - 26 * Math.sin(angle)
+        const turn = 90 - (18 + i * 18)
+        return (
+          <g key={i} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${-turn})`}>
+            <ellipse fill="#5aa05e" cx="0" cy="6" rx="3" ry="6" transform="rotate(30)" />
+            <ellipse fill={i % 2 === 0 ? '#9b7fd6' : '#7e5fc0'} cx="0" cy="-2" rx="4.4" ry="8" />
+            <ellipse fill="#c4b0ee" cx="-1.4" cy="-5" rx="1.2" ry="3" />
+          </g>
+        )
+      })}
+    </>
+  ),
+  trappeur: () => (
+    <>
+      <path fill="#5e3a20" d="M-30 10C-34 -18 -18 -30 0 -30C18 -30 34 -18 30 10Q0 -4 -30 10Z" transform="translate(0 2)" />
+      <path fill="#7a4a2a" d="M-30 8C-34 -20 -18 -32 0 -32C18 -32 34 -20 30 8Q0 -6 -30 8Z" />
+      <path fill="#a9764a" d="M-34 2Q0 -14 34 2L33 14Q0 0 -33 14Z" />
+      <path fill="none" stroke="#d1a273" strokeWidth="2.2" strokeLinecap="round" d="M-24 4L-25 10M-12 0L-13 7M0 -1V6M12 0L13 7M24 4L25 10" />
+      <ellipse fill="#a9764a" cx="-34" cy="18" rx="7" ry="13" />
+      <ellipse fill="#a9764a" cx="34" cy="18" rx="7" ry="13" />
+      <path fill="none" stroke="#d1a273" strokeWidth="2" strokeLinecap="round" d="M-36 12L-36 24M36 12L36 24" />
+    </>
+  ),
+  hautdeforme: () => (
+    <>
+      <ellipse fill="#1b1622" cx="0" cy="6" rx="38" ry="8" />
+      <rect fill="#2a2230" x="-22" y="-40" width="44" height="46" rx="3" />
+      <ellipse fill="#3b3244" cx="0" cy="-40" rx="22" ry="6" />
+      <rect fill="#e23b6c" x="-22" y="-8" width="44" height="9" />
+      <rect fill="#ffc800" x="-5" y="-9" width="10" height="11" rx="2" />
+      <path fill="none" stroke="#fff" strokeOpacity="0.25" strokeWidth="3" strokeLinecap="round" d="M-15 -34V-12" />
+    </>
+  ),
 }
 
 const faceArt: Record<string, () => ReactNode> = {
@@ -226,6 +264,29 @@ const faceArt: Record<string, () => ReactNode> = {
     <g transform="rotate(10)">
       <Fleur fill="#1f4fa3" scale={1.2} />
     </g>
+  ),
+  nezclown: () => (
+    <>
+      <circle fill="#b81f2e" cx="0" cy="13" r="9.5" />
+      <circle fill="#e23b3b" cx="0" cy="11.5" r="9.5" />
+      <ellipse fill="#fff" fillOpacity="0.7" cx="-3" cy="8" rx="3" ry="2" transform="rotate(-30 -3 8)" />
+    </>
+  ),
+  masque: () => (
+    <>
+      <path
+        fill="#6b4fb8"
+        fillRule="evenodd"
+        d="M-42 -8Q-22 -20 0 -11Q22 -20 42 -8Q46 14 24 17Q10 17 0 7Q-10 17 -24 17Q-46 14 -42 -8ZM-33 1a11 9 0 1 0 22 0a11 9 0 1 0 -22 0ZM11 1a11 9 0 1 0 22 0a11 9 0 1 0 -22 0Z"
+      />
+      <path fill="none" stroke="#ffc800" strokeWidth="2.4" strokeLinecap="round" d="M-40 -6Q-22 -17 0 -9Q22 -17 40 -6" />
+      <g fill="#ffc800">
+        <circle cx="0" cy="-3" r="2.6" />
+        <circle cx="-38" cy="6" r="2" />
+        <circle cx="38" cy="6" r="2" />
+      </g>
+      <path fill="#e23b6c" d="M40 -4C52 -22 62 -12 58 0C54 -8 48 -10 42 -2Z" />
+    </>
   ),
 }
 
@@ -288,6 +349,25 @@ const neckArt: Record<string, () => ReactNode> = {
       <g transform="translate(57 137) rotate(-26)"><Fleur fill="#fff" scale={0.75} /></g>
       <g transform="translate(80 143)"><Fleur fill="#fff" scale={0.75} /></g>
       <g transform="translate(103 137) rotate(26)"><Fleur fill="#fff" scale={0.75} /></g>
+    </>
+  ),
+  medaille: () => (
+    <>
+      <path d={band} fill="none" stroke="#2f55b8" strokeWidth="9" strokeLinecap="round" />
+      <path d="M62 138L80 150M98 138L80 150" stroke="#2f55b8" strokeWidth="6" strokeLinecap="round" fill="none" />
+      <circle cx="80" cy="159" r="10.5" fill="#e0a800" />
+      <circle cx="80" cy="157" r="10.5" fill="#ffd21f" />
+      <circle cx="80" cy="157" r="7" fill="none" stroke="#e0a800" strokeWidth="1.6" />
+      <polygon points="80,152.5 81.6,155.8 85.2,156.2 82.6,158.7 83.3,162.3 80,160.6 76.7,162.3 77.4,158.7 74.8,156.2 78.4,155.8" fill="#fff4b8" />
+    </>
+  ),
+  cravate: () => (
+    <>
+      <path d="M72 138H88L86 146H74Z" fill="#8f1424" />
+      <path d="M75 146H85L91 168L80 175L69 168Z" fill="#b81f2e" transform="translate(0 2)" />
+      <path d="M75 146H85L91 168L80 175L69 168Z" fill="#e23b3b" />
+      <path d="M72 138H88L86 146H74Z" fill="#e23b3b" />
+      <path d="M71 156L87 152M70 163L90 158" stroke="#fff" strokeOpacity="0.55" strokeWidth="3" strokeLinecap="round" />
     </>
   ),
 }
@@ -374,6 +454,38 @@ const sideArt: Record<string, () => ReactNode> = {
         <ellipse cx="-9" cy="7" rx="1.8" ry="1" transform="rotate(-30 -9 7)" />
       </g>
     </>
+  ),
+  cafe: () => (
+    <>
+      <path fill="none" stroke="#e8dccf" strokeWidth="2" strokeLinecap="round" d="M-6 -12Q-10 -18 -5 -22M4 -12Q0 -18 5 -22" />
+      <path fill="#d9ccbd" d="M-19 -3H19C19 11 11 19 0 19C-11 19 -19 11 -19 -3Z" transform="translate(0 2)" />
+      <path fill="#fff" d="M-19 -3H19C19 11 11 19 0 19C-11 19 -19 11 -19 -3Z" />
+      <ellipse fill="#c98a52" cx="0" cy="-3" rx="19" ry="5.4" />
+      <ellipse fill="#a8683a" cx="0" cy="-3.6" rx="14" ry="3.4" />
+      <rect fill="#e23b6c" x="-18" y="6" width="36" height="3.6" opacity="0.9" />
+    </>
+  ),
+  fromage: () => (
+    <>
+      <path fill="#e0a800" d="M-23 14V-3L21 -16L24 14Z" transform="translate(0 2)" />
+      <path fill="#ffd21f" d="M-23 14V-3L21 -16L24 14Z" />
+      <path fill="#fff4b8" d="M-23 -3L21 -16L21 -11L-23 2Z" />
+      <g fill="#e0a800">
+        <circle cx="-12" cy="8" r="3.4" />
+        <circle cx="3" cy="3" r="2.8" />
+        <circle cx="13" cy="9" r="3.2" />
+        <circle cx="-3" cy="11" r="1.8" />
+      </g>
+    </>
+  ),
+  baton: () => (
+    <g transform="rotate(14)">
+      <path fill="#8a4b1c" d="M-2.6 -27H2.6V19H13Q18 19 18 24.5V27H-2.6Z" transform="translate(0 1.5)" />
+      <path fill="#c4512c" d="M-2.6 -27H2.6V19H13Q18 19 18 24.5V27H-2.6Z" />
+      <rect fill="#fff" x="-2.6" y="-27" width="5.2" height="9" />
+      <rect fill="#2a2230" x="-2.6" y="21" width="20" height="3" opacity="0.35" />
+      <ellipse fill="#2a2230" cx="25" cy="28" rx="6" ry="3.2" />
+    </g>
   ),
 }
 

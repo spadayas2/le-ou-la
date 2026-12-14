@@ -1,10 +1,25 @@
 import { useEffect, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { levels, worlds } from '../data'
-import { chestsReady, isLevelUnlocked, starTotal } from '../progress'
+import { todayString } from '../logic'
+import { GOAL_TARGET, chestsReady, goalRounds, hardWords, isLevelUnlocked, starTotal, worldDone } from '../progress'
 import type { Progress } from '../types'
 import { CHEST_AT, items } from '../wardrobe'
 import { Animal } from './looks'
-import { ChestIcon, LockIcon, Mascot, MiniStar, MuteIcon, StarMark, StarRow, TriStarIcon } from './visuals'
+import { ChestIcon, LockIcon, Mascot, MiniStar, MuteIcon, StarMark, StarRow, TriStarIcon, TrophyIcon } from './visuals'
+import { Ground, Prop, worldProps } from './worldart'
+
+const chestByLevel = (() => {
+  const map = new Map<string, number>()
+  const taken = new Set<number>()
+  CHEST_AT.forEach((at, chest) => {
+    let row = Math.min(Math.ceil(at / 3) - 1, levels.length - 1)
+    while (taken.has(row) && row < levels.length - 1) row += 1
+    taken.add(row)
+    map.set(levels[row].id, chest)
+  })
+  return map
+})()
 
 type Props = {
   progress: Progress
@@ -14,9 +29,11 @@ type Props = {
   onOpenChest: () => void
   onOpenWardrobe: () => void
   onOpenTips: () => void
+  onOpenHard: () => void
+  onOpenPostcards: () => void
 }
 
-export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpenChest, onOpenWardrobe, onOpenTips }: Props) {
+export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpenChest, onOpenWardrobe, onOpenTips, onOpenHard, onOpenPostcards }: Props) {
   const [resetArmed, setResetArmed] = useState(false)
 
   useEffect(() => {
@@ -31,6 +48,11 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
   const perfect = Object.values(progress.stars).filter((value) => value === 3).length
   const days = progress.days.length
   const ready = chestsReady(progress)
+  const hardCount = hardWords(progress).length
+  const rounds = goalRounds(progress, todayString())
+  const goalMet = rounds >= GOAL_TARGET
+  const left = GOAL_TARGET - rounds
+  const postcards = worlds.filter((world) => worldDone(world, progress)).length
 
   return (
     <div className="screen">
@@ -78,7 +100,32 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
           <button type="button" className="day-pill pill-btn" onClick={onOpenWardrobe}>
             Garde-robe · {progress.owned.length}/{items.length}
           </button>
+          <button type="button" className="day-pill pill-btn" onClick={onOpenPostcards}>
+            Cartes postales · {postcards}/{worlds.length}
+          </button>
         </div>
+
+        <section className={`goal-card${goalMet ? ' met' : ''}`} aria-label="Objectif du jour">
+          <GoalRing done={Math.min(rounds, GOAL_TARGET)} />
+          <div>
+            <h2>Objectif du jour</h2>
+            <p>{goalMet ? 'Atteint. Bravo !' : `Joue ${left} ${left === 1 ? 'partie' : 'parties'} de plus aujourd’hui`}</p>
+            {progress.goalDays > 0 && (
+              <p className="goal-days">{progress.goalDays} {progress.goalDays === 1 ? 'jour' : 'jours'} d’objectif atteint</p>
+            )}
+          </div>
+        </section>
+
+        <button type="button" className="hard-card" onClick={onOpenHard} disabled={hardCount === 0}>
+          <span className="hard-badge">{hardCount}</span>
+          <span className="hard-copy">
+            <b>Mes mots difficiles</b>
+            <span>
+              {hardCount === 0 ? 'Les mots ratés du premier coup viendront ici' : hardCount === 1 ? 'Un mot à revoir' : `${hardCount} mots à revoir`}
+            </span>
+          </span>
+          {hardCount > 0 && <i>Réviser</i>}
+        </button>
 
         {ready > 0 && (
           <button type="button" className="chest-banner" onClick={onOpenChest}>
@@ -88,14 +135,13 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
           </button>
         )}
 
-        {worlds.map((world, worldIndex) => {
+        {worlds.map((world) => {
           const clearedCount = world.levels.filter((level) => progress.cleared[level.id]).length
-          const chestAt = CHEST_AT[worldIndex]
-          const chestRow = Math.min(1, world.levels.length - 1)
-          const chestState = worldIndex < progress.chests ? 'open' : (chestAt ?? Infinity) <= stars ? 'ready' : 'locked'
+          const propKinds = worldProps[world.id] ?? []
           return (
-            <section className="world" key={world.id}>
+            <section className="world" key={world.id} style={{ '--accent': world.accent } as CSSProperties}>
               <div className="world-head" style={{ background: world.accent, color: world.onAccent }}>
+                {propKinds[0] && <Prop kind={propKinds[0]} className="world-emblem" />}
                 <div>
                   <h2>{world.title}</h2>
                   <p>{world.subtitle}</p>
@@ -103,12 +149,17 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
                 <span className="world-count">{clearedCount}/{world.levels.length}</span>
               </div>
               <div className="level-list">
+                <Ground id={world.id} />
                 {world.levels.map((level, index) => {
                   const unlocked = isLevelUnlocked(level.id, progress, order)
                   const cleared = Boolean(progress.cleared[level.id])
                   const current = level.id === currentId
                   const flip = index % 2 === 1
-                  const showChest = chestAt !== undefined && index === chestRow
+                  const chest = chestByLevel.get(level.id)
+                  const showChest = chest !== undefined
+                  const chestAt = chest === undefined ? 0 : CHEST_AT[chest]
+                  const chestState = chest === undefined ? 'locked' : chest < progress.chests ? 'open' : chestAt <= stars ? 'ready' : 'locked'
+                  const propKind = propKinds[index % propKinds.length]
                   const copy = (
                     <span className="level-copy">
                       <span className="level-name">{level.title}</span>
@@ -118,8 +169,11 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
                   return (
                     <div
                       key={level.id}
-                      className={`level-row${current ? ' current' : ''}${cleared ? ' done' : ''}${unlocked ? '' : ' locked'}`}
+                      className={`level-row${level.boss ? ' boss' : ''}${current ? ' current' : ''}${cleared ? ' done' : ''}${unlocked ? '' : ' locked'}`}
                     >
+                      {!showChest && propKind && (
+                        <Prop kind={propKind} className={`row-art ${flip ? 'left' : 'right'}`} />
+                      )}
                       <button
                         type="button"
                         className="level-open"
@@ -129,9 +183,9 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
                         <span className="copy left">{flip ? null : copy}</span>
                         <span
                           className="bubble"
-                          style={cleared ? { background: world.accent, color: world.onAccent } : undefined}
+                          style={cleared && !level.boss ? { background: world.accent, color: world.onAccent } : undefined}
                         >
-                          {unlocked ? index + 1 : <LockIcon />}
+                          {!unlocked ? <LockIcon /> : level.boss ? <TrophyIcon /> : index + 1}
                         </span>
                         <span className="copy right">{flip ? copy : null}</span>
                       </button>
@@ -177,6 +231,28 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
           {resetArmed ? 'Touche encore pour effacer' : 'Effacer la progression'}
         </button>
       </div>
+    </div>
+  )
+}
+
+function GoalRing({ done }: { done: number }) {
+  const radius = 22
+  const length = 2 * Math.PI * radius
+  return (
+    <div className="goal-ring" role="img" aria-label={`${done} sur ${GOAL_TARGET}`}>
+      <svg viewBox="0 0 56 56" aria-hidden="true">
+        <circle cx="28" cy="28" r={radius} className="ring-bg" />
+        <circle
+          cx="28"
+          cy="28"
+          r={radius}
+          className="ring-fg"
+          strokeDasharray={length}
+          strokeDashoffset={length * (1 - done / GOAL_TARGET)}
+          transform="rotate(-90 28 28)"
+        />
+      </svg>
+      <span>{done}/{GOAL_TARGET}</span>
     </div>
   )
 }

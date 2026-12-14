@@ -1,6 +1,6 @@
 export type Gender = 'm' | 'f'
 export type Choice = Gender | 'help'
-export type StarRule = 'perfect' | 'oneMiss'
+export type StarRule = 'perfect' | 'oneMiss' | 'twoMiss'
 
 export type WordCard = {
   id: string
@@ -18,6 +18,7 @@ export type Level = {
   rule: string
   example: string
   starRule: StarRule
+  boss?: boolean
   cards: WordCard[]
 }
 
@@ -44,6 +45,7 @@ export type RoundResult = {
 export type WordMemory = {
   strength: 0 | 1 | 2 | 3
   lastCorrect: string | null
+  hard?: number
 }
 
 export type Slot = 'tete' | 'visage' | 'cou' | 'cote'
@@ -61,4 +63,6 @@ export type Progress = {
   worn: Worn
   chests: number
   offer: string[] | null
+  goal: { day: string; rounds: number }
+  goalDays: number
 }

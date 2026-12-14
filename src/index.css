@@ -344,18 +344,66 @@ button { font: inherit; color: inherit; }
   font-weight: 800;
 }
 
+.world { position: relative; }
+
+.world-head { position: relative; }
+
+.world-emblem {
+  position: absolute;
+  top: -28px;
+  right: 64px;
+  width: 62px;
+  height: 62px;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 0 rgba(40, 24, 16, 0.14));
+}
+
 .level-list {
+  --path: color-mix(in srgb, var(--accent) 42%, #fff);
   position: relative;
   display: flex;
   flex-direction: column;
+  padding: 14px 0 58px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 20%, #fff) 0%,
+    color-mix(in srgb, var(--accent) 8%, #fff) 100%
+  );
 }
+
+.world-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 70px;
+  pointer-events: none;
+}
+.ground-back { fill: color-mix(in srgb, var(--accent) 26%, #fff8f2); }
+.ground-front { fill: color-mix(in srgb, var(--accent) 44%, #fff8f2); }
+
+.row-art {
+  position: absolute;
+  top: 50%;
+  z-index: -1;
+  width: 76px;
+  height: 76px;
+  margin-top: -38px;
+  pointer-events: none;
+  overflow: visible;
+}
+.row-art.right { right: calc((100% - 98px) / 4 - 38px); }
+.row-art.left { left: calc((100% - 98px) / 4 - 38px); }
 
 .level-list::before {
   content: "";
   position: absolute;
   z-index: 0;
-  top: 36px;
-  bottom: 36px;
+  top: 50px;
+  bottom: 94px;
   left: 50%;
   width: var(--path-width);
   transform: translateX(-50%);
@@ -553,6 +601,8 @@ button { font: inherit; color: inherit; }
   height: auto;
   aspect-ratio: 160 / 150;
   max-height: min(176px, 32svh);
+  margin-bottom: 14px;
+  overflow: visible;
 }
 .text-btn.tiny { width: auto; margin-top: 0; padding: 6px 12px; font-size: 13px; }
 
@@ -1332,6 +1382,186 @@ button { font: inherit; color: inherit; }
   70% { box-shadow: 0 0 0 8px rgba(18, 138, 150, 0); }
 }
 
+/* Objectif du jour */
+.goal-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 2px 0 10px;
+  padding: 12px 16px;
+  border: 2px solid var(--lip);
+  border-bottom: 4px solid var(--lip-deep);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.goal-card h2 { margin: 0; font-size: 17px; }
+.goal-card p { margin: 2px 0 0; color: var(--muted); font-size: 14px; font-weight: 700; }
+.goal-card .goal-days { color: var(--honey-ink); font-size: 13px; }
+.goal-card.met { border-color: var(--honey); border-bottom-color: #c48c00; background: #fff6d6; }
+.goal-ring { position: relative; width: 56px; height: 56px; flex: none; }
+.goal-ring svg { width: 100%; height: 100%; }
+.goal-ring circle { fill: none; stroke-width: 7; }
+.goal-ring .ring-bg { stroke: var(--lip); }
+.goal-ring .ring-fg { stroke: var(--indigo); stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+.goal-card.met .ring-fg { stroke: var(--honey); }
+.goal-ring span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 700;
+}
+.goal-pill {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: var(--honey);
+  color: var(--on-honey);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+/* Mes mots difficiles */
+.hard-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 2px solid #f3c9d4;
+  border-bottom: 4px solid #e5a9ba;
+  border-radius: var(--radius);
+  background: #fff0f3;
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hard-card:disabled { border-color: var(--lip); border-bottom-color: var(--lip-deep); background: var(--card); cursor: default; }
+.hard-card:not(:disabled):active { transform: translateY(2px); border-bottom-width: 2px; }
+.hard-badge {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--peach);
+  color: #fff;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+}
+.hard-card:disabled .hard-badge { background: var(--lip-deep); color: var(--muted); }
+.hard-copy { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hard-copy b { font-family: var(--display); font-size: 17px; }
+.hard-copy span { color: var(--muted); font-size: 13px; font-weight: 700; }
+.hard-card i {
+  flex: none;
+  padding: 6px 14px 8px;
+  border-radius: 99px;
+  background: var(--peach);
+  color: #fff;
+  font-style: normal;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--peach-ink);
+}
+
+/* Niveau défi */
+.trophy-icon { width: 34px; height: 34px; }
+.level-row.boss .bubble { background: var(--honey); color: var(--on-honey); box-shadow: 0 5px 0 #c48c00; }
+.level-row.boss.locked .bubble { background: #f6eee6; color: var(--muted); box-shadow: 0 5px 0 #e6d5c6; }
+.level-row.boss.current .bubble { width: 92px; height: 92px; background: var(--honey); box-shadow: 0 5px 0 #c48c00; }
+.level-row.boss .level-name { color: var(--honey-ink); }
+
+/* Cartes postales */
+.postcard {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 6px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 0 var(--lip-deep), 0 8px 14px rgba(61, 44, 36, 0.12);
+  transform: rotate(-1.5deg);
+}
+.postcard-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 7px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 30%, #fff) 0%, color-mix(in srgb, var(--accent) 8%, #fff) 100%);
+}
+.postcard-art .pc-prop { position: absolute; height: auto; z-index: 1; }
+.postcard-art .world-ground { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 30%; z-index: 0; }
+.postcard.locked .postcard-art { filter: grayscale(1) opacity(0.55); }
+.postcard.locked::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.postcard.gold { box-shadow: 0 0 0 3px var(--honey), 0 4px 0 #c48c00, 0 8px 18px rgba(245, 180, 0, 0.45); }
+.postcard.gold::before {
+  content: '★';
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  z-index: 3;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--honey);
+  color: var(--on-honey);
+  font-size: 16px;
+}
+.postcards { padding-bottom: 28px; }
+.postcard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; margin-top: 14px; }
+.postcard-item { display: flex; flex-direction: column; gap: 6px; }
+.postcard-item h2 { margin: 6px 0 0; font-size: 16px; }
+.postcard-item p { margin: 0; color: var(--muted); font-size: 12.5px; font-weight: 700; }
+.postcard-item.focus .postcard { animation: chest-bob 1.2s ease-in-out 3; }
+.postcard-win { width: 220px; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 6px 0; }
+.postcard-win .kicker { margin-top: 10px; }
+.postcard-win-title { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 700; }
+
+/* Confettis */
+.confetti { position: absolute; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
+.confetti i {
+  position: absolute;
+  top: -16px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall 3s ease-in forwards;
+}
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift), 110vh) rotate(var(--turn)); }
+}
+
+/* Pour les hispanophones */
+.spanish { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.spanish-title { margin: 8px 0 0; font-size: 24px; }
+.spanish-lead { margin: 0; color: var(--muted); font-weight: 700; }
+.spanish-card.same { border-left: 6px solid var(--indigo); }
+.spanish-card.diff { border-left: 6px solid var(--peach); }
+.pair-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pair-list li { display: flex; align-items: center; gap: 8px; font-size: 18px; }
+.pair-es { flex: 1; color: var(--muted); font-weight: 700; }
+.pair-arrow { color: var(--muted); }
+.pair-fr { flex: 1.2; font-family: var(--display); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
