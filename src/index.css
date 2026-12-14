@@ -1562,6 +1562,31 @@ button { font: inherit; color: inherit; }
 .pair-es { flex: 1; color: var(--muted); font-weight: 700; }
 .pair-arrow { color: var(--muted); }
 .pair-fr { flex: 1.2; font-family: var(--display); font-weight: 700; }
+
+/* Raccourcis */
+.shortcuts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 12px; }
+.shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 6px 10px;
+  border: 2px solid var(--lip);
+  border-bottom: 4px solid var(--lip-deep);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+}
+.shortcut:active { transform: translateY(2px); border-bottom-width: 2px; }
+.shortcut b { font-family: var(--display); font-size: 15px; }
+.shortcut > span:last-child { color: var(--muted); font-size: 12px; font-weight: 800; }
+.shortcut-icon { width: 40px; height: 40px; margin-bottom: 4px; display: grid; place-items: center; border-radius: 12px; color: #fff; }
+.shortcut-icon svg { width: 26px; height: 26px; }
+.shortcut-icon.rules { background: var(--indigo); }
+.shortcut-icon.wardrobe { background: var(--peach); }
+.shortcut-icon.cards { background: #5b45c6; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

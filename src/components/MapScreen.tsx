@@ -94,24 +94,33 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
           </div>
         </section>
 
-        <div className="pills">
-          <p className="day-pill">{days === 0 ? 'Première visite' : days === 1 ? '1 jour' : `${days} jours`}</p>
-          <button type="button" className="day-pill pill-btn" onClick={onOpenTips}>Règles</button>
-          <button type="button" className="day-pill pill-btn" onClick={onOpenWardrobe}>
-            Garde-robe · {progress.owned.length}/{items.length}
+        <nav className="shortcuts" aria-label="Raccourcis">
+          <button type="button" className="shortcut" onClick={onOpenTips}>
+            <span className="shortcut-icon rules"><BookIcon /></span>
+            <b>Règles</b>
+            <span>Pour comprendre</span>
           </button>
-          <button type="button" className="day-pill pill-btn" onClick={onOpenPostcards}>
-            Cartes postales · {postcards}/{worlds.length}
+          <button type="button" className="shortcut" onClick={onOpenWardrobe}>
+            <span className="shortcut-icon wardrobe"><HangerIcon /></span>
+            <b>Garde-robe</b>
+            <span>{progress.owned.length}/{items.length}</span>
           </button>
-        </div>
-
+          <button type="button" className="shortcut" onClick={onOpenPostcards}>
+            <span className="shortcut-icon cards"><PostcardIcon /></span>
+            <b>Cartes</b>
+            <span>{postcards}/{worlds.length}</span>
+          </button>
+        </nav>
         <section className={`goal-card${goalMet ? ' met' : ''}`} aria-label="Objectif du jour">
           <GoalRing done={Math.min(rounds, GOAL_TARGET)} />
           <div>
             <h2>Objectif du jour</h2>
             <p>{goalMet ? 'Atteint. Bravo !' : `Joue ${left} ${left === 1 ? 'partie' : 'parties'} de plus aujourd’hui`}</p>
-            {progress.goalDays > 0 && (
-              <p className="goal-days">{progress.goalDays} {progress.goalDays === 1 ? 'jour' : 'jours'} d’objectif atteint</p>
+            {days > 0 && (
+              <p className="goal-days">
+                {days} {days === 1 ? 'jour' : 'jours'} de pratique
+                {progress.goalDays > 0 && ` · ${progress.goalDays} ${progress.goalDays === 1 ? 'objectif atteint' : 'objectifs atteints'}`}
+              </p>
             )}
           </div>
         </section>
@@ -254,5 +263,33 @@ function GoalRing({ done }: { done: number }) {
       </svg>
       <span>{done}/{GOAL_TARGET}</span>
     </div>
+  )
+}
+
+function BookIcon() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M5 7C9 5 13 5.5 16 8V26C13 23.5 9 23 5 25Z" fill="currentColor" />
+      <path d="M27 7C23 5 19 5.5 16 8V26C19 23.5 23 23 27 25Z" fill="currentColor" fillOpacity="0.6" />
+    </svg>
+  )
+}
+
+function HangerIcon() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 9C16 6 19.5 6 19.5 9C19.5 11.5 16 12 16 14.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M16 14.5L4 23C3 23.8 3.5 25 4.8 25H27.2C28.5 25 29 23.8 28 23Z" fill="currentColor" />
+    </svg>
+  )
+}
+
+function PostcardIcon() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="4" y="7" width="24" height="18" rx="3" fill="currentColor" />
+      <path d="M6 22L12 15L16 19L20 13L26 22Z" fill="#fff" fillOpacity="0.85" />
+      <circle cx="22" cy="12" r="2" fill="#fff" fillOpacity="0.85" />
+    </svg>
   )
 }
