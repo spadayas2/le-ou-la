@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { levels, worlds } from '../data'
 import { todayString } from '../logic'
-import { GOAL_TARGET, chestsReady, goalRounds, hardWords, isLevelUnlocked, starTotal, TEST_MODE, worldDone } from '../progress'
+import { GOAL_TARGET, chestsReady, goalRounds, hardWords, isLevelUnlocked, starTotal, streak, TEST_MODE, worldDone } from '../progress'
 import type { Progress } from '../types'
 import { CHEST_AT } from '../wardrobe'
 import { Animal } from './looks'
-import { ChestIcon, LockIcon, Mascot, MiniStar, MuteIcon, StarMark, StarRow, TriStarIcon, TrophyIcon } from './visuals'
+import { ChestIcon, FlameIcon, LockIcon, Mascot, MiniStar, MuteIcon, StarMark, StarRow, TriStarIcon, TrophyIcon } from './visuals'
 import { Ground, Prop, worldProps } from './worldart'
 
 const chestByLevel = (() => {
@@ -53,6 +53,7 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
   const goalMet = rounds >= GOAL_TARGET
   const left = GOAL_TARGET - rounds
   const postcards = worlds.filter((world) => worldDone(world, progress)).length
+  const run = streak(progress, todayString())
 
   return (
     <div className="screen">
@@ -68,6 +69,12 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
           <TriStarIcon />
           <span>{perfect}</span>
         </p>
+        {run > 0 && (
+          <p className="stat streak-stat" aria-label={`Série de ${run} ${run === 1 ? 'jour' : 'jours'}`}>
+            <FlameIcon />
+            <span>{run}</span>
+          </p>
+        )}
         <button type="button" className="icon-btn small" onClick={onToggleMute} aria-label={progress.muted ? 'Activer le son' : 'Couper le son'} aria-pressed={progress.muted}>
           <MuteIcon muted={progress.muted} />
         </button>

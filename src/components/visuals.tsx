@@ -100,6 +100,15 @@ export function StarMark() {
   )
 }
 
+export function FlameIcon() {
+  return (
+    <svg className="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path className="flame-lip" d="M12 22c4.2-2.6 6.2-6.2 6.2-9.8 0-2-.9-3.8-.9-3.8s.3 2.2-1.3 3.4C15.2 8.2 13.2 4.2 12 1.8 10.6 5 8.2 8 7.7 11.2 6.3 10 6.6 8 6.6 8S5.6 10 5.6 12.6C5.6 16.4 7.6 19.6 12 22z" />
+      <path className="flame-face" d="M12 20.4c3.2-2 4.8-4.8 4.8-7.6 0-1.4-.6-2.8-.6-2.8s.2 1.6-1 2.6C14.4 10 13 6.4 12 4.2 10.9 7 9 9.4 8.6 12 7.5 11 7.7 9.4 7.7 9.4S7 11 7 13.2c0 3 1.6 5.6 5 7.2z" />
+    </svg>
+  )
+}
+
 export function MiniStar() {
   return (
     <svg className="stat-icon" viewBox="0 0 24 24" aria-hidden="true">

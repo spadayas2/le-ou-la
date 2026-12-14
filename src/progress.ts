@@ -183,6 +183,18 @@ export function goalRounds(progress: Progress, today: string): number {
   return progress.goal.day === today ? progress.goal.rounds : 0
 }
 
+export function streak(progress: Progress, today: string): number {
+  const days = [...new Set(progress.days.filter((day) => /^\d{4}-\d{2}-\d{2}$/.test(day)))].sort()
+  const last = days.at(-1)
+  if (!last || daysBetween(last, today) > 1) return 0
+  let count = 1
+  for (let index = days.length - 1; index > 0; index -= 1) {
+    if (daysBetween(days[index - 1], days[index]) !== 1) break
+    count += 1
+  }
+  return count
+}
+
 export function addRound(progress: Progress, today: string): { progress: Progress; reached: boolean } {
   const before = goalRounds(progress, today)
   const rounds = before + 1
