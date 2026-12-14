@@ -1,9 +1,11 @@
-import { uniqueCards } from './data'
+import { levels, uniqueCards } from './data'
 import { daysBetween } from './logic'
 import type { Attempt, Progress, Slot, WordCard, WordMemory, Worn, World } from './types'
-import { CHEST_AT, animals, itemById } from './wardrobe'
+import { CHEST_AT, animals, itemById, items } from './wardrobe'
 
-const KEY = 'french-swipe-v1'
+// Open the app with ?test to get a separate save with every level unlocked.
+export const TEST_MODE = typeof location !== 'undefined' && new URLSearchParams(location.search).has('test')
+const KEY = TEST_MODE ? 'french-swipe-test' : 'french-swipe-v1'
 
 export function defaultProgress(): Progress {
   return {
@@ -50,7 +52,7 @@ function tidy(progress: Progress): Progress {
 export function loadProgress(): Progress {
   try {
     const raw = localStorage.getItem(KEY)
-    if (!raw) return defaultProgress()
+    if (!raw) return TEST_MODE ? testProgress() : defaultProgress()
     const parsed = JSON.parse(raw) as Partial<Progress>
     return tidy({ ...defaultProgress(), ...parsed })
   } catch {
@@ -76,7 +78,7 @@ export function saveProgress(progress: Progress): void {
 
 export function isLevelUnlocked(levelId: string, progress: Progress, order: string[]): boolean {
   const index = order.indexOf(levelId)
-  if (index <= 0) return true
+  if (TEST_MODE || index <= 0) return true
   if (progress.cleared[levelId]) return true
   return Boolean(progress.cleared[order[index - 1]])
 }
@@ -197,4 +199,34 @@ export function worldDone(world: World, progress: Progress): boolean {
 
 export function worldGold(world: World, progress: Progress): boolean {
   return world.levels.every((level) => progress.stars[level.id] === 3)
+}
+
+function testProgress(): Progress {
+  const base = defaultProgress()
+  const done = levels.slice(0, 12)
+  const today = new Date()
+  const day = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+  const words: Record<string, WordMemory> = {}
+  for (const card of uniqueCards().slice(0, 6)) words[card.id] = { strength: 1, lastCorrect: null, hard: 2 }
+  return {
+    ...base,
+    stars: Object.fromEntries(done.map((level) => [level.id, 3 as const])),
+    cleared: Object.fromEntries(done.map((level) => [level.id, true])),
+    words,
+    owned: items.slice(0, 4).map((item) => item.id),
+    goal: { day, rounds: 2 },
+    goalDays: 3,
+  }
+}
+
+export function testFinishAll(progress: Progress): Progress {
+  return {
+    ...progress,
+    stars: Object.fromEntries(levels.map((level) => [level.id, 3 as const])),
+    cleared: Object.fromEntries(levels.map((level) => [level.id, true])),
+  }
+}
+
+export function testAllItems(progress: Progress): Progress {
+  return { ...progress, owned: items.map((item) => item.id), offer: null }
 }

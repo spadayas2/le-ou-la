@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { levels, worlds } from '../data'
 import { todayString } from '../logic'
-import { GOAL_TARGET, chestsReady, goalRounds, hardWords, isLevelUnlocked, starTotal, worldDone } from '../progress'
+import { GOAL_TARGET, chestsReady, goalRounds, hardWords, isLevelUnlocked, starTotal, TEST_MODE, worldDone } from '../progress'
 import type { Progress } from '../types'
 import { CHEST_AT, items } from '../wardrobe'
 import { Animal } from './looks'
@@ -30,10 +30,11 @@ type Props = {
   onOpenWardrobe: () => void
   onOpenTips: () => void
   onOpenHard: () => void
+  onTest: (action: 'finish' | 'items') => void
   onOpenPostcards: () => void
 }
 
-export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpenChest, onOpenWardrobe, onOpenTips, onOpenHard, onOpenPostcards }: Props) {
+export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpenChest, onOpenWardrobe, onOpenTips, onOpenHard, onOpenPostcards, onTest }: Props) {
   const [resetArmed, setResetArmed] = useState(false)
 
   useEffect(() => {
@@ -73,6 +74,17 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
         </button>
       </div>
       <div className="scroll">
+        {TEST_MODE && (
+          <div className="test-banner" role="note">
+            <b>Mode test</b>
+            <span>Tout est débloqué. Ta vraie progression n’est pas touchée.</span>
+            <div>
+              <button type="button" onClick={() => onTest('finish')}>Tout terminer</button>
+              <button type="button" onClick={() => onTest('items')}>Tous les accessoires</button>
+              <button type="button" onClick={() => window.location.assign(window.location.pathname)}>Quitter</button>
+            </div>
+          </div>
+        )}
         <header className="title-block">
           <h1 className="brand">
             <span className="le">Le</span> <span className="brand-ou">ou</span> <span className="la">La</span>

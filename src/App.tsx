@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { levelById, nextLevelId, worldOf, worlds } from './data'
 import { todayString } from './logic'
-import { GOAL_TARGET, addRound, applyAttempts, chestsReady, defaultProgress, goalRounds, hardDeck, hardWords, loadProgress, markLevel, saveProgress, worldDone } from './progress'
+import { GOAL_TARGET, addRound, applyAttempts, chestsReady, defaultProgress, goalRounds, hardDeck, hardWords, loadProgress, markLevel, saveProgress, testAllItems, testFinishAll, worldDone } from './progress'
 import { drawOffer, itemById } from './wardrobe'
 import { primeVoices, stopSpeaking } from './speech'
 import type { RoundResult, WordCard } from './types'
@@ -152,6 +152,7 @@ export default function App() {
         onOpenWardrobe={() => setScreen({ name: 'wardrobe' })}
         onOpenTips={() => setScreen({ name: 'tips' })}
         onOpenHard={openHard}
+        onTest={(action) => setProgress((current) => (action === 'finish' ? testFinishAll(current) : testAllItems(current)))}
         onOpenPostcards={() => setScreen({ name: 'postcards' })}
       />
     )

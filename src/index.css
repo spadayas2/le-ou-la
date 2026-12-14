@@ -1587,6 +1587,32 @@ button { font: inherit; color: inherit; }
 .shortcut-icon.rules { background: var(--indigo); }
 .shortcut-icon.wardrobe { background: var(--peach); }
 .shortcut-icon.cards { background: #5b45c6; }
+
+/* Mode test */
+.test-banner {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 2px dashed var(--peach);
+  border-radius: var(--radius);
+  background: #fff0f3;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.test-banner b { font-family: var(--display); color: var(--peach-ink); font-size: 15px; }
+.test-banner div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.test-banner button {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--peach);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
