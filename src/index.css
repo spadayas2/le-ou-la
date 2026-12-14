@@ -1613,6 +1613,37 @@ button { font: inherit; color: inherit; }
   font-size: 13px;
   cursor: pointer;
 }
+
+/* Accueil épuré */
+.shortcuts { gap: 8px; margin: 12px 0 10px; }
+.shortcut { position: relative; padding: 10px 4px 8px; }
+.shortcut b { font-size: 14px; }
+.shortcut-icon { width: 36px; height: 36px; margin-bottom: 2px; }
+.shortcut-badge {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  border-radius: 99px;
+  background: var(--honey);
+  color: var(--on-honey);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+}
+.goal-card { align-items: center; gap: 12px; margin: 0 0 10px; padding: 8px 16px 8px 10px; }
+.goal-card h2 { flex: 1; font-size: 16px; }
+.goal-card p { margin: 0; font-size: 13px; white-space: nowrap; }
+.goal-card.met p { color: var(--honey-ink); }
+.goal-ring { width: 44px; height: 44px; }
+.goal-ring span { font-size: 12px; }
+.hard-card { margin: 0 0 12px; padding: 8px 12px 8px 10px; }
+.hard-card b { flex: 1; font-family: var(--display); font-size: 16px; }
+.hard-badge { width: 34px; height: 34px; font-size: 17px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

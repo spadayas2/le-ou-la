@@ -4,7 +4,7 @@ import { levels, worlds } from '../data'
 import { todayString } from '../logic'
 import { GOAL_TARGET, chestsReady, goalRounds, hardWords, isLevelUnlocked, starTotal, TEST_MODE, worldDone } from '../progress'
 import type { Progress } from '../types'
-import { CHEST_AT, items } from '../wardrobe'
+import { CHEST_AT } from '../wardrobe'
 import { Animal } from './looks'
 import { ChestIcon, LockIcon, Mascot, MiniStar, MuteIcon, StarMark, StarRow, TriStarIcon, TrophyIcon } from './visuals'
 import { Ground, Prop, worldProps } from './worldart'
@@ -47,7 +47,6 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
   const currentId = order.find((id) => isLevelUnlocked(id, progress, order) && !progress.cleared[id])
   const pathComplete = order.every((id) => progress.cleared[id])
   const perfect = Object.values(progress.stars).filter((value) => value === 3).length
-  const days = progress.days.length
   const ready = chestsReady(progress)
   const hardCount = hardWords(progress).length
   const rounds = goalRounds(progress, todayString())
@@ -110,43 +109,31 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
           <button type="button" className="shortcut" onClick={onOpenTips}>
             <span className="shortcut-icon rules"><BookIcon /></span>
             <b>Règles</b>
-            <span>Pour comprendre</span>
           </button>
           <button type="button" className="shortcut" onClick={onOpenWardrobe}>
             <span className="shortcut-icon wardrobe"><HangerIcon /></span>
             <b>Garde-robe</b>
-            <span>{progress.owned.length}/{items.length}</span>
           </button>
           <button type="button" className="shortcut" onClick={onOpenPostcards}>
             <span className="shortcut-icon cards"><PostcardIcon /></span>
             <b>Cartes</b>
-            <span>{postcards}/{worlds.length}</span>
+            {postcards > 0 && <i className="shortcut-badge">{postcards}</i>}
           </button>
         </nav>
+
         <section className={`goal-card${goalMet ? ' met' : ''}`} aria-label="Objectif du jour">
           <GoalRing done={Math.min(rounds, GOAL_TARGET)} />
-          <div>
-            <h2>Objectif du jour</h2>
-            <p>{goalMet ? 'Atteint. Bravo !' : `Joue ${left} ${left === 1 ? 'partie' : 'parties'} de plus aujourd’hui`}</p>
-            {days > 0 && (
-              <p className="goal-days">
-                {days} {days === 1 ? 'jour' : 'jours'} de pratique
-                {progress.goalDays > 0 && ` · ${progress.goalDays} ${progress.goalDays === 1 ? 'objectif atteint' : 'objectifs atteints'}`}
-              </p>
-            )}
-          </div>
+          <h2>Objectif du jour</h2>
+          <p>{goalMet ? 'Atteint !' : left === 1 ? 'Encore 1 partie' : `Encore ${left} parties`}</p>
         </section>
 
-        <button type="button" className="hard-card" onClick={onOpenHard} disabled={hardCount === 0}>
-          <span className="hard-badge">{hardCount}</span>
-          <span className="hard-copy">
+        {hardCount > 0 && (
+          <button type="button" className="hard-card" onClick={onOpenHard}>
+            <span className="hard-badge">{hardCount}</span>
             <b>Mes mots difficiles</b>
-            <span>
-              {hardCount === 0 ? 'Les mots ratés du premier coup viendront ici' : hardCount === 1 ? 'Un mot à revoir' : `${hardCount} mots à revoir`}
-            </span>
-          </span>
-          {hardCount > 0 && <i>Réviser</i>}
-        </button>
+            <i>Réviser</i>
+          </button>
+        )}
 
         {ready > 0 && (
           <button type="button" className="chest-banner" onClick={onOpenChest}>
