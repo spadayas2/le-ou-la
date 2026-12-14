@@ -177,15 +177,16 @@ export function PlayScreen({ title, cards, starRule, guide = false, muted, onTog
 
     if (correct) {
       stageRef.current = 'hold'
-      const holdMs = prefersReducedMotion() ? 420 : 760
-      const leaveMs = prefersReducedMotion() ? 160 : 380
+      const holdMs = prefersReducedMotion() ? 240 : 400
+      const leaveMs = prefersReducedMotion() ? 90 : 230
+      const direction = nextChoice === 'f' ? 1 : -1
       window.requestAnimationFrame(() => {
         setStage('hold')
-        setPose({ x: nextChoice === 'f' ? 24 : -24, y: 0 })
+        setPose({ x: direction * 64, y: 0 })
       })
       later(() => {
         setLeaving(true)
-        setPose({ x: nextChoice === 'f' ? 560 : -560, y: -28 })
+        setPose({ x: direction * 640, y: -24 })
         later(() => advance(true), leaveMs)
       }, holdMs)
       return
@@ -383,11 +384,15 @@ export function PlayScreen({ title, cards, starRule, guide = false, muted, onTog
         <div className="card-slot">
           {queue.length > 1 && <div className="card-back" />}
           <div
-            className={`card${dragging ? ' dragging' : ''}`}
+            className={`card${dragging ? ' dragging' : ''}${leaving ? ' leaving' : ''}`}
             style={{
               transform: `translate3d(${pose.x}px, ${pose.y}px, 0) rotate(${rotation}deg)`,
               opacity: leaving ? 0 : 1,
-              transition: dragging || instant ? 'none' : 'transform 0.42s cubic-bezier(.22,.9,.28,1), opacity 0.42s ease',
+              transition: dragging || instant
+                ? 'none'
+                : leaving
+                  ? 'transform 0.22s cubic-bezier(.4, 0, .8, .25), opacity 0.14s ease 0.1s'
+                  : 'transform 0.2s cubic-bezier(.2, .85, .25, 1)',
             }}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}

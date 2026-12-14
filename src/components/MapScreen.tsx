@@ -84,6 +84,7 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
             </div>
           </div>
         )}
+        <div className="map-home">
         <header className="title-block">
           <h1 className="brand">
             <span className="le">Le</span> <span className="brand-ou">ou</span> <span className="la">La</span>
@@ -142,7 +143,9 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
             <b>Ouvrir</b>
           </button>
         )}
+        </div>
 
+        <div className="world-grid">
         {worlds.map((world) => {
           const clearedCount = world.levels.filter((level) => progress.cleared[level.id]).length
           const propKinds = worldProps[world.id] ?? []
@@ -223,6 +226,7 @@ export function MapScreen({ progress, onOpenLevel, onToggleMute, onReset, onOpen
             </section>
           )
         })}
+        </div>
 
         <button
           type="button"
